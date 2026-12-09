@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kylie Study Nest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one soft phone-width column, a sky scene with Kylie on top, bottom tab bar. */
+:root{--bg:#fff0f7;--bg2:#ffdff0;--card:#fffafd;--ink:#4b2342;--muted:#a2789b;--line:#ffd3e8;--accent:#e24d97;--accent2:#ffe0f0;--ok:#35b894;--warn:#f0a22e;--bad:#e8505f;
+--maths:#8f9bff;--em:#ff9b7a;--cost:#4fd1ae;--sw:#c49bff;--aut:#52c6dc;--life:#f2b84b;--walk:#c9bfdc;--social:#ff7eb6;--away:#9c8cff;--cls:#9fabff;
+--sky1:#ffd1e8;--sky2:#e8d8ff;--hill:#ffe9f3;--pip:#f6d3bd;--pip2:#fff;--pip3:#2a1a2e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1630;--bg2:#3d2146;--card:#432a50;--ink:#ffeaf5;--muted:#d1abc9;--line:#5a3a68;--accent:#ff7ab8;--accent2:#5a2a48;--sky1:#6a2f66;--sky2:#3a2f7b;--hill:#5a3560;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a1630;--bg2:#3d2146;--card:#432a50;--ink:#ffeaf5;--muted:#d1abc9;--line:#5a3a68;--accent:#ff7ab8;--accent2:#5a2a48;--sky1:#6a2f66;--sky2:#3a2f7b;--hill:#5a3560;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.45 'Nunito',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:'Fredoka','Nunito',system-ui,sans-serif;font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:20px}h3{font-size:16px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
+#app{max-width:560px;margin:0 auto;padding:0 14px 110px}
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+.muted{color:var(--muted)}.small{font-size:13px}.tiny{font-size:12px}
+.row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}.wrap{flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:14px;background:var(--bg2);font-weight:800;min-height:40px}
+.btn.primary{background:var(--accent);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.btn.primary:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.btn.ghost{background:none;border:1.5px solid var(--line)}
+.btn.sm{padding:5px 10px;min-height:32px;font-size:13px;border-radius:11px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:13px}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11.5px;font-weight:800;background:var(--bg2);color:var(--muted)}
+.tag.bad{background:var(--bad);color:#fff}.tag.ok{background:var(--ok);color:#fff}.tag.now{background:var(--accent);color:#fff}
+label{display:block;font-weight:800;font-size:13px;margin:10px 0 4px}
+input,select,textarea{font:inherit;width:100%;padding:9px 11px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=checkbox]{width:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+<style>
+.hero{position:relative;overflow:hidden;margin:12px 0 14px;border-radius:30px;padding:14px;background:linear-gradient(180deg,var(--sky1),var(--sky2))}
+.hero::after{content:"";position:absolute;left:-12%;right:-12%;bottom:-70px;height:120px;background:var(--hill);border-radius:50% 50% 0 0;z-index:0}
+.hero>*{position:relative;z-index:1}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stage{display:grid;grid-template-columns:150px 1fr;gap:6px;align-items:end;margin-top:6px}
+body{background:radial-gradient(circle at 12px 12px,rgba(255,170,215,.28) 2px,transparent 2.5px) 0 0/26px 26px,var(--bg)}
+.card{box-shadow:0 6px 18px rgba(226,77,151,.10);border-width:1.5px}
+.btn.primary{background:linear-gradient(180deg,#ff7ab8,#e24d97);box-shadow:0 4px 0 #c13a7d;border-radius:99px}
+.btn.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #c13a7d}
+.btn{border-radius:99px}
+.hero{background:radial-gradient(circle at 10px 10px,rgba(255,255,255,.55) 3px,transparent 3.5px) 0 0/28px 28px,linear-gradient(180deg,var(--sky1),var(--sky2));box-shadow:0 10px 26px rgba(226,77,151,.18);border:2px solid #fff}
+.spark{position:absolute;z-index:1;font-size:16px;color:#fff;text-shadow:0 0 8px #ff9fd0;animation:tw 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}
+.quote{display:inline-block;margin:10px 0 0;padding:8px 14px;border-radius:18px;background:linear-gradient(90deg,#f0589f,#ff82bd);color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:15px;text-shadow:0 1px 0 rgba(160,30,100,.35);transform:rotate(-1.5deg);box-shadow:0 5px 14px rgba(226,77,151,.28)}
+.focus-quote{text-align:center;margin:2px 0 6px}
+.nextrw{margin-top:10px;font-weight:800;font-size:13px;text-align:center;color:var(--muted)}
+.day.sel,.tag.now{background:var(--accent)}
+.pip{width:150px;height:150px;animation:bob 3.2s ease-in-out infinite}
+.pip.big{width:210px;height:210px}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.bubble{background:var(--card);border-radius:20px 20px 20px 6px;padding:10px 13px;font-weight:700;margin-bottom:34px;box-shadow:0 4px 14px rgba(43,35,71,.1)}
+.lvl{position:absolute;left:14px;right:14px;bottom:10px;display:flex;align-items:center;gap:10px;z-index:2}
+.lvl .disp{background:var(--card);padding:2px 10px;border-radius:99px;font-size:13px;white-space:nowrap}
+.xp{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.55);overflow:hidden}
+.xp i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.ring{position:relative;width:78px;height:78px;margin:0 auto}
+.ring svg{width:78px;height:78px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-size:15px}
+.big-left{display:flex;align-items:baseline;gap:10px}
+.big-left .disp{font-size:34px;line-height:1}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -14px 4px;padding-inline:14px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.day{flex:none;width:54px;padding:7px 0;border-radius:16px;background:var(--card);border:1.5px solid var(--line);text-align:center;font-weight:800}
+.day small{display:block;font-size:11px;color:var(--muted)}
+.day .n{font-family:Fredoka,sans-serif;font-size:18px}
+.day.sel{background:var(--accent);border-color:var(--accent);color:#fff}.day.sel small{color:#fff}
+.day i{display:block;margin:3px auto 0;width:20px;height:4px;border-radius:9px;background:var(--line)}
+.day i.full{background:var(--ok)}.day i.part{background:var(--warn)}.day i.bad{background:var(--bad)}
+</style>
+<style>
+.tl{display:flex;flex-direction:column;gap:8px}
+.it{display:grid;grid-template-columns:50px 1fr;gap:10px;align-items:start}
+.it .t{font-family:Fredoka,sans-serif;font-size:13px;color:var(--muted);padding-top:11px;text-align:right}
+.it .b{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,var(--line));border-radius:16px;padding:9px 12px}
+.it.walk .b,.it.free .b{background:none;border-style:dashed;border-left-width:1px;padding:5px 12px;color:var(--muted)}
+.it.walk .t,.it.free .t{padding-top:6px}
+.it.study .b{background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.it.now .b{box-shadow:0 0 0 3px var(--accent)}
+.it.done .b{opacity:.65}
+.it .h{display:flex;align-items:center;gap:8px;font-weight:800}
+.it .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.why{margin-top:6px;padding:6px 10px;border-radius:12px;background:var(--accent2,#fff3c4);font-size:13px;font-weight:700}
+.note{font-size:13px;color:var(--muted);margin-top:3px}
+.banner{border-radius:16px;padding:10px 12px;margin-bottom:10px;font-weight:700;background:var(--accent2)}
+.banner.away{background:color-mix(in srgb,var(--away) 18%,var(--card))}
+.bar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:4px;margin-right:4px;vertical-align:-1px}
+.prow{display:block;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}
+.prow:last-child{border:0}
+.prog{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;border-radius:99px;background:var(--c,var(--ok))}
+details.sj{border:1px solid var(--line);border-radius:20px;background:var(--card);margin-bottom:10px;padding:12px 14px}
+details.sj summary{cursor:pointer;list-style:none}
+details.sj summary::-webkit-details-marker{display:none}
+.trow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.shopi{border:1.5px solid var(--line);border-radius:16px;padding:8px;text-align:center;font-weight:800;font-size:13px;background:var(--bg)}
+.shopi.on{border-color:var(--accent);background:var(--accent2)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dotb{min-width:42px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);font-weight:800;text-align:center}
+.dotb.on{background:var(--accent);border-color:var(--accent);color:#fff}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;width:min(536px,calc(100% - 20px));display:flex;gap:4px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 28px rgba(43,35,71,.16);z-index:20}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:18px;font-weight:800;font-size:11.5px;color:var(--muted)}
+nav button .ic{width:22px;height:22px}
+nav button.on{background:var(--bg2);color:var(--accent)}
+#modal{position:fixed;inset:0;z-index:40;display:none}
+#modal.on{display:block}
+.scrim{position:absolute;inset:0;background:rgba(20,12,40,.55)}
+.sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,100%);max-height:88%;overflow:auto;background:var(--card);border-radius:28px 28px 0 0;padding:18px 16px 26px}
+#focus{position:fixed;inset:0;z-index:50;display:none;background:linear-gradient(180deg,var(--sky1),var(--sky2));padding:20px;text-align:center;overflow:auto}
+#focus.on{display:block}
+#focus .inner{max-width:420px;margin:0 auto}
+.clock{font-family:Fredoka,sans-serif;font-size:64px;line-height:1.05;font-variant-numeric:tabular-nums}
+#toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-90px);z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:16px;font-weight:800;transition:transform .3s;max-width:90%;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+#fx i{position:absolute;left:50%;top:55%;width:9px;height:14px;border-radius:3px;animation:pop 1.2s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+</style>
+
+<div id="app"></div>
+<nav id="tabs" aria-label="Sections"></nav>
+<div id="modal"></div>
+<div id="focus"></div>
+<div id="toast" role="status"></div>
+<div id="fx" aria-hidden="true"></div>
+
+<script id="logic">
+'use strict';
+var ENDD='2027-01-12';
+var pad=function(n){return String(n).padStart(2,'0')};
+var dstr=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+var pd=function(s){var a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+var addD=function(s,n){var d=pd(s);d.setDate(d.getDate()+n);return dstr(d)};
+var dowOf=function(s){return pd(s).getDay()};
+var toM=function(t){var a=t.split(':').map(Number);return a[0]*60+a[1]};
+var toT=function(m){return pad(Math.floor(m/60))+':'+pad(m%60)};
+var dayList=function(a,b){var o=[];for(var d=a;d<=b;d=addD(d,1))o.push(d);return o};
+var dayIdx=function(s){return Math.round((pd(s)-pd('2026-01-01'))/864e5)};
+var fmtDur=function(m){m=Math.round(m);var h=Math.floor(m/60),r=m%60;return h?(r?h+'h '+r+'m':h+'h'):r+'m'};
+var sumBy=function(a,f){return a.reduce(function(x,y){return x+f(y)},0)};
+var weekKey=function(s){return addD(s,-((dowOf(s)+6)%7))};
+var rid=function(){return Math.random().toString(36).slice(2,9)};
+
+var SUBJ={
+ maths:{name:'Maths',col:'var(--maths)',p:1},
+ em:{name:'Eng Mechanics',col:'var(--em)',p:1},
+ cost:{name:'Cost Accounting',col:'var(--cost)',p:2},
+ sw:{name:'Software Dev',col:'var(--sw)',p:2},
+ aut:{name:'Automation Tech',col:'var(--aut)',p:2},
+ md:{name:'Mechanical Design 2',col:'#e0709a',p:2},
+ rev:{name:'Wrap-up',col:'var(--accent)',p:2}
+};
+var KIND={theory:'Theory',ex:'Exercises',mock:'Timed mock',review:'Review and fix'};
+
+function seedTasks(){
+ var T=[];
+ function add(subj,topic,kind,mins,o){o=o||{};var id=subj+(T.length+1);T.push({id:id,subj:subj,topic:topic,kind:kind,mins:mins,done:0,after:o.after||[],notBefore:o.nb||null,due:o.due||null,note:o.note||''});return id}
+ var th='Skim the lecture notes, write a one-page formula card from memory, redo 2 worked examples without looking.';
+ var FR='First 5 minutes: copy the key formulas from your notes onto a blank page, cover them, then try to rewrite them. Peek whenever you are stuck, that is how they stick. ';
+ var WHYT='Read the why first. ';
+ function mod(t,x,th,ex,rec,p2,due){var dp=due?addD(due,-1):null;var a=add('maths',t,'theory',th,{due:dp,note:WHYT+th_note});var pa=[a];if(p2)pa.push(add('maths',t+', second pass','theory',p2,{after:[a],due:dp,note:'Second pass. Reread the theory with the exercise sheet open next to it. For each definition, find the exercise that uses it. Redo two worked examples from the notes without looking, then copy the formulas onto one page.'}));var e=add('maths',t,'ex',ex,{after:pa,due:due||null,note:FR+'Exam exercise "'+x+'", then about 10 of your exam-style questions plus the extra practice on the sheet. Mark every answer and note the mistake type.'});MX[t.slice(0,3)]=e;if(rec)add('maths','Formula recall: '+rec,'review',20,{after:[e],due:due?addD(due,2):null,note:'By now you have used these. Blank page, write every formula and definition you can, then open your notes to check and rewrite the ones you missed.'});return e}
+ var th_note=th;var MX={};
+ add('maths','Split your exam exercises into Set A and Set B','review',20,{due:'2026-12-10',note:'Set A is the lecturer\u2019s 50 exercises. Set B is last year\u2019s. Put half of Set B into a folder called Mock, do not touch. Those are your unseen mock questions.'});
+ add('maths','Get the exact formulary: tour it and list what is missing','review',45,{due:'2026-12-11',note:'Open the official formulary you will have in the exam and use only that from now on. Find every topic in it without searching. List every formula that is NOT in it: those go on flashcards and must be memorised.'});
+ add('maths','Professor\u2019s exam review: where you lost points last time','review',45,{due:'2026-12-13',note:'Open the exam review and list every question where you lost points and why. Fix those topics first. Put the mistake types at the top of your error checklist.'});
+ var tk=add('maths','Differentiation and integration toolkit','theory',60,{due:'2026-12-10',note:WHYT+'Product, quotient and chain rule, standard derivatives, substitution, integration by parts, partial fractions. One page of rules with a worked example each.'});
+ add('maths','Differentiation and integration toolkit','ex',90,{after:[tk],due:'2026-12-11',note:FR+'30 quick drills: 15 derivatives, 15 integrals. Redo any you miss the next day. Every later topic reuses these.'});
+ th_note=th;
+ mod('2.1 Functions, continuity & partial derivatives','Functions, Continuity, Partial Derivatives',60,120,null,40,'2026-12-11');
+ mod('1.1 Vectors, matrices & linear systems','Matrices & Linear Systems',30,60,null,0,'2026-12-11');
+ mod('1.2 Determinants & inverse matrices','Determinants & Invertible matrices',30,60,null,0,'2026-12-12');
+ mod('1.3 Eigenvalues, diagonalization & quadratic forms','Eigenvalues, Diagonalization, Quadratic forms',70,120,'matrices, determinants, eigenvalues',0,'2026-12-13');
+ add('maths','Method recognition cards: linear algebra','review',25,{after:[MX['1.3']],due:'2026-12-16',note:'Cards with a problem cue on the front and the method plus first step on the back. Example: extrema with a constraint, then Lagrange multipliers and set up the gradient equations. Make 8 cards for these topics.'});
+ mod('2.2 Error propagation, Taylor & extrema','Error propagation, Taylor Expansion & Extrema',60,120,'derivatives, partials and Taylor',0,'2026-12-15');
+ add('maths','Method recognition cards: calculus topics','review',25,{after:[MX['2.2']],due:'2026-12-17',note:'Cards with a problem cue on the front and the method plus first step on the back. Example: extrema with a constraint, then Lagrange multipliers and set up the gradient equations. Make 8 cards for these topics.'});
+ mod('3.1 First-order ODEs','First order ODEs',60,120,null,0,'2026-12-18');
+ mod('3.2 Higher-order linear ODEs','Higher order linear ODEs',60,120,'ODE types and methods',0,'2026-12-21');
+ add('maths','ODE review: redo your red and amber exercises','review',45,{after:[MX['3.2']],due:'2026-12-22',note:'Redo every ODE exercise you marked amber or red until it is green.'});
+ add('maths','Method recognition cards: ODEs','review',25,{after:[MX['3.2']],due:'2026-12-23',note:'Cards with a problem cue on the front and the method plus first step on the back. Example: extrema with a constraint, then Lagrange multipliers and set up the gradient equations. Make 8 cards for these topics.'});
+ mod('4.1 Double & triple integrals','Double & Triple line integrals',60,135,null,0,'2026-12-28');
+ mod('4.2 Curves & scalar line integrals','Curves & Scalar line integrals',60,120,null,0,'2026-12-29');
+ mod('4.3 Vector fields & vectorial line integrals','Vector fields & Vectorial line integrals',60,120,'integrals and line integrals',0,'2026-12-31');
+ add('maths','Method recognition cards: integrals and line integrals','review',25,{after:[MX['4.3']],due:'2027-01-02',note:'Cards with a problem cue on the front and the method plus first step on the back. Example: extrema with a constraint, then Lagrange multipliers and set up the gradient equations. Make 8 cards for these topics.'});
+
+ var MS='Shuffled set from Set A. First name the method for each question in a few words, then solve. Time yourself and mark every answer: green, amber or red.';
+ var m1=add('maths','Timed Maths mock 1 (Set B, unseen)','mock',120,{after:[MX['4.3'],MX['1.3']],nb:'2027-01-02',due:'2027-01-02',note:'Full exam length, unseen Set B questions, formulary only. Put your error checklist at the top of the page first.'});
+ var r1=add('maths','Fix the mock red and amber questions','review',60,{after:[m1],due:'2027-01-03',note:'Mark it. Redo every wrong question. Tag each mistake: concept, algebra or careless, and add new mistakes to your checklist.'});
+ var pp=[r1];
+ [['2027-01-04','1'],['2027-01-05','2'],['2027-01-06','3'],['2027-01-07','4'],['2027-01-08','5']].forEach(function(d){pp.push(add('maths','Pass 2 of Set A, session '+d[1],'ex',75,{after:[pp[pp.length-1]],nb:d[0],due:d[0],note:MS}))});
+ var p3a=add('maths','Pass 3: red and amber questions, timed','ex',75,{after:[pp[pp.length-1]],nb:'2027-01-09',due:'2027-01-09',note:'Only the questions you marked amber or red, timed, formulary only.'});
+ var m2=add('maths','Timed Maths mock 2 (Set B)','mock',120,{after:[p3a],nb:'2027-01-10',due:'2027-01-10',note:'Full exam length with unseen Set B questions, formulary only, timed.'});
+ add('maths','Mock 2 review','review',45,{after:[m2],due:'2027-01-11',note:'Mark it and fix the last gaps.'});
+ var p3b=add('maths','Pass 3, second round','ex',75,{after:[m2],nb:'2027-01-11',due:'2027-01-11',note:'Redo what is still amber or red, timed.'});
+ var m3=add('maths','Timed Maths mock 3 (Set B)','mock',120,{after:[p3b],nb:'2027-01-12',due:'2027-01-12',note:'Last full mock, timed, formulary only.'});
+ add('maths','Mock 3 review and final checklist','review',30,{after:[m3],due:'2027-01-12',note:'Mark it. Update the error checklist one last time and read it through.'});
+
+ var ER='Draw the free body diagram first. Count unknowns against equations before you calculate.';
+ var BP='One page per topic: the method steps, one fully worked example, typical traps and your sign conventions.';
+ var bs=add('em','Set up your open-book binder: tabs, index page, error checklist page','review',40,{due:'2026-12-11',note:'Coloured tabs, an index page at the front, and a first page for your personal error checklist. Test it later: you should find any topic in under 30 seconds.'});
+ add('em','Binder pages: 1.1 and 1.2','review',25,{after:[bs],due:'2026-12-12',note:BP});
+ var E=[
+  ['1.3 Moments',30,125,7,'2026-12-10'],['1.4 and 1.5 Distributed loads, centre of gravity',35,90,5,'2026-12-11'],
+  ['1.6 Supporting structures',30,45,2,'2026-12-12'],['1.7 and 1.8 Trusses, method of joints',55,120,6,'2026-12-13'],['1.9 Friction',45,190,10,'2026-12-15'],
+  ['2.1 Stress',40,90,5,'2026-12-16'],['2.2 Strain',40,90,5,'2026-12-17'],['2.3 and 2.4 Constitutive law and application',55,165,9,'2026-12-19'],
+  ['2.5 and 2.6 Plane stress, Mohr\u2019s circle',70,165,9,'2026-12-21'],
+  ['4.1 and 4.2 Torsion: introduction, circular shaft',50,110,6,'2026-12-23'],['4.3 and 4.4 Torsion: special geometries, power transmission',50,110,6,'2026-12-27'],
+  ['3.1 and 3.2 Bending: introduction, pure bending',45,75,4,'2026-12-28'],['3.3 Moment of inertia',40,75,4,'2026-12-29'],
+  ['3.4 V-M diagrams',55,165,9,'2026-12-31'],['3.5 Beam deflection',55,165,9,'2027-01-03']];
+ var EX={};
+ E.forEach(function(e){var dd=e[4];var a=add('em',e[0],'theory',Math.round(e[1]*0.75/5)*5,{due:addD(dd,-1),note:'Re-read the chapter. Write the key formulas and one worked example in your own words.'});var ex=add('em',e[0],'ex',e[2],{after:[a],due:dd,note:'Understand one worked example, then do the '+e[3]+' exercises for this chapter with the 10 to 15 minute rule, marking each green, amber or red. '+ER});EX[e[0]]=ex;
+  if(e[0]==='1.9 Friction')add('em','Redo your red and amber statics exercises','review',60,{after:[ex],nb:'2026-12-14',due:'2026-12-16',note:'Go back through 1.3 to 1.9 and redo every exercise you marked amber or red until it is green. This is what turns done into phenomenal.'});
+  if(e[0].indexOf('2.5 and 2.6')===0)add('em','Chapter 2 review: redo your red and amber exercises','review',60,{after:[ex],due:'2026-12-23',note:'Redo every stress and strain exercise you marked amber or red, then check Mohr\u2019s circle from a blank page.'})});
+var RD='Take an exercise you solved and change one thing: a support type, a load direction, a dimension or an extra force. Solve it again, FBD first.';
+ var BG=function(t,aft,dd){add('em','Binder pages: '+t,'review',30,{after:aft.map(function(k){return EX[k]}).concat([bs]),due:dd,note:BP+' Do one page per topic.'})};
+ BG('statics 1.3 to 1.9',['1.3 Moments','1.4 and 1.5 Distributed loads, centre of gravity','1.6 Supporting structures','1.7 and 1.8 Trusses, method of joints','1.9 Friction'],'2026-12-15');
+ BG('stress, strain, Mohr\u2019s circle',['2.1 Stress','2.2 Strain','2.3 and 2.4 Constitutive law and application','2.5 and 2.6 Plane stress, Mohr\u2019s circle'],'2026-12-22');
+ BG('torsion',['4.1 and 4.2 Torsion: introduction, circular shaft','4.3 and 4.4 Torsion: special geometries, power transmission'],'2026-12-28');
+ BG('bending, V-M diagrams, deflection',['3.1 and 3.2 Bending: introduction, pure bending','3.3 Moment of inertia','3.4 V-M diagrams','3.5 Beam deflection'],'2027-01-05');
+ add('em','Range drills: trusses and friction','ex',30,{after:[EX['1.9 Friction']],due:'2026-12-20',note:RD});
+ add('em','Range drills: stress, strain and Mohr\u2019s circle','ex',30,{after:[EX['2.5 and 2.6 Plane stress, Mohr\u2019s circle']],due:'2026-12-28',note:RD});
+ add('em','Range drills: torsion and bending','ex',40,{after:[EX['3.3 Moment of inertia'],EX['4.3 and 4.4 Torsion: special geometries, power transmission']],due:'2027-01-03',note:RD});
+ var EQ='Timed, with only your binder and reference sheets. Draw the FBD first, then check the result with an equation you did not use. Mark every answer green, amber or red.';
+ add('em','Mechanics exam questions: skim all, then statics','ex',60,{after:[EX['1.9 Friction']],nb:'2026-12-27',due:'2026-12-27',note:'Skim all the exam questions for 15 minutes to see what is coming, then do the statics ones. '+EQ});
+ add('em','Mechanics exam questions: stress, strain and torsion','ex',75,{after:[EX['2.5 and 2.6 Plane stress, Mohr\u2019s circle'],EX['4.3 and 4.4 Torsion: special geometries, power transmission']],nb:'2026-12-29',due:'2026-12-29',note:EQ});
+ var eqb=add('em','Mechanics exam questions: bending','ex',75,{after:[EX['3.5 Beam deflection']],nb:'2027-01-06',due:'2027-01-06',note:EQ});
+ add('em','Error checklist from your mistake log','review',30,{after:[eqb],due:'2027-01-06',note:'Write your personal checklist onto the first page of the binder: the slips you make most often and the check that catches each one.'});
+ add('em','Speed redo: time yourself on old exercises','ex',45,{nb:'2026-12-22',due:'2027-01-03',note:'Redo three standard equilibrium problems and time them. Your target is about a third faster than in your first week.'});
+ var q1=add('em','Pass 2 of exam questions, session 1','ex',75,{after:[eqb],nb:'2027-01-07',due:'2027-01-07',note:'Second pass, timed, reference sheets only. '+EQ});
+ var q2=add('em','Pass 2 of exam questions, session 2','ex',75,{after:[q1],nb:'2027-01-08',due:'2027-01-08',note:'Second pass, timed, reference sheets only. '+EQ});
+ var q3=add('em','Pass 2 of exam questions, session 3','ex',75,{after:[q2],nb:'2027-01-09',due:'2027-01-09',note:'Second pass, timed, reference sheets only. '+EQ});
+ var rd1=add('em','Redo your amber and red exercises','review',60,{after:[q3],nb:'2027-01-10',due:'2027-01-10',note:'Redo everything still amber or red until it is green.'});
+ var em1=add('em','Full timed Mechanics mock','mock',120,{after:[rd1],nb:'2027-01-11',due:'2027-01-11',note:'One problem of every type, timed, with only your binder and reference sheets.'});
+ add('em','Mock review','review',45,{after:[em1],nb:'2027-01-11',due:'2027-01-12',note:'Mark it and list every step where you lost points. Add new mistakes to your checklist.'});
+ add('em','Redo amber and red, fix your reference sheets','review',60,{after:[em1],nb:'2027-01-12',due:'2027-01-12',note:'Redo the last amber and red exercises and tidy your binder and index so you find any topic in under 30 seconds.'});
+
+ var PS='Procedure sheet: a numbered list of steps from the given data to the final answer, plus one worked example annotated with why each step is done.';
+ var c1=add('cost','Lecture 1 Introduction','theory',40,{due:'2026-12-11',note:'Summarise key terms and cost classifications on one page.'});
+ var c2=add('cost','Lecture 2 Absorption costing','theory',50,{after:[c1],due:'2026-12-13',note:'Overhead allocation, apportionment, absorption rates.'});
+ var cx2=add('cost','Chapter 2 exam example','ex',50,{after:[c2],due:'2026-12-14',note:'Start with the exercise and read the slides only for what you need. Timed, then compare with the solution.'});
+ add('cost','Chapter 2D re-apportionment','ex',50,{after:[c2],due:'2026-12-15',note:'Write the re-apportionment steps as a checklist.'});
+ add('cost','Tabbed index: start the open-book material','review',30,{after:[c2],due:'2026-12-15',note:'Tabs for each chapter and an index page at the front. You should find any method or formula in under 30 seconds. Add to it as you go, so you only go through everything once.'});
+ var cp1=add('cost','Procedure sheet: absorption costing','review',30,{after:[cx2],due:'2026-12-22',note:PS});
+ add('cost','Chapter 2D and 2E exercises','ex',60,{after:[c2],due:'2026-12-17'});
+ add('cost','Chapter 2E process costing case study','ex',60,{after:[c2],due:'2026-12-18'});
+ var c3=add('cost','Lecture 3 Variable costing','theory',40,{after:[c2],due:'2026-12-18',note:'Contribution margin, absorption vs variable profit.'});
+ var cx3=add('cost','Chapter 3 exam example','ex',50,{after:[c3],due:'2026-12-19',note:'Timed.'});
+ var cp2=add('cost','Procedure sheet: variable costing','review',30,{after:[cx3],due:'2026-12-28',note:PS});
+ var ck=add('cost','Key comparisons page and glossary','review',40,{after:[cx3],due:'2026-12-28',note:'One page: absorption vs variable costing (why profits differ: inventory change times fixed overhead per unit). Variance formulas (price, quantity, efficiency, volume) with your sign convention for favourable and unfavourable. Add a glossary of terms.'});
+ var c4=add('cost','Lecture 4 Standard costing','theory',50,{after:[c3],due:'2026-12-19',note:'Variance formulas on one card: price, quantity, efficiency.'});
+ var cx4=add('cost','Chapter 4 exam example','ex',50,{after:[c4],due:'2026-12-19',note:'Timed.'});
+ var cp3=add('cost','Procedure sheet: standard costing and variances','review',40,{after:[cx4],due:'2026-12-30',note:PS});
+ var ct1=add('cost','Timed standard problem 1 with your sheets','ex',45,{after:[cp1,cp2],nb:'2026-12-23',due:'2027-01-02',note:'Set a target time, solve with only your sheets and beat it next time.'});
+ var ct2=add('cost','Timed standard problem 2 with your sheets','ex',45,{after:[ct1,cp3],due:'2027-01-04',note:'Another timed standard exercise. Then write a 2 to 3 sentence interpretation of the result, for example why profit is higher under absorption costing.'});
+ var ct3=add('cost','Timed standard problem 3: beat your time','ex',45,{after:[ct2],due:'2027-01-05',note:'Repeat the problem types you were slowest on and beat your own target time.'});
+ add('cost','Interpretation practice: explain results in 2 to 3 sentences','ex',30,{after:[cp3],nb:'2026-12-24',due:'2027-01-05',note:'Open-book exams often give points to students who explain, not just calculate. Write the interpretation for five results you have already calculated.'});
+ var cm1=add('cost','Calculation exam, standard costing','mock',75,{after:[c4,cp3],nb:'2026-12-28',due:'2027-01-06',note:'Open book exam. Full timed attempt using only your allowed material, then mark it.'});
+ add('cost','Open book prep: final tabs and formula index','review',40,{after:[cp3],due:'2027-01-07',note:'Open book means speed. Tab each chapter and finish the one-page formula index so you find anything in under 30 seconds.'});
+ add('cost','Mock 2 and 30-second lookup test','mock',75,{after:[cm1],nb:'2027-01-03',due:'2027-01-09',note:'A second full attempt. Then time yourself finding five random methods or formulas: each in under 30 seconds.'});
+
+ var S6=['Variables','Control structures','Lists & loops','Data structures','Functions','PasswordGen+++ case study'];
+ var sd=['2026-12-11','2026-12-12','2026-12-13','2026-12-14','2026-12-14','2026-12-15'];
+ var st=S6.map(function(n,i){return add('sw',n,'theory',20,{due:sd[i],note:'Re-run the lecture code and change it until you can predict the output.'})});
+ add('sw','Assignment 01 (3 exercises)','ex',40,{after:[st[0]],due:'2026-12-13'});add('sw','Assignment 02 (3 exercises)','ex',40,{after:[st[1]],due:'2026-12-14'});
+ add('sw','Assignment 03 (3 exercises)','ex',40,{after:[st[2]],due:'2026-12-14'});add('sw','Assignment 04 (3 exercises)','ex',40,{after:[st[3]],due:'2026-12-15'});
+ add('sw','Assignment 05 (2 exercises)','ex',30,{after:[st[4]],due:'2026-12-15'});
+ var pg=add('sw','PasswordGen+++ rebuild','ex',60,{after:[st[5]],due:'2026-12-16',note:'Rebuild it from a blank file.'});
+ add('sw','Assignment 06 (3 exercises)','ex',40,{after:[pg],due:'2026-12-17'});add('sw','Assignment 07 (2 exercises)','ex',30,{after:[pg],due:'2026-12-17'});
+ var s1=add('sw','Data types and operators: lists, tuples, dicts','theory',25,{after:[st[3]],due:'2026-12-15',note:'Read the why first. For every data type write the operators and methods you can use: append, remove, del, keys, slicing. Know what is mutable.'});
+ var s1b=add('sw','Predict the output: operators across types','ex',30,{after:[s1],due:'2026-12-20',note:'Write 10 short expressions across lists, tuples, dicts and strings. Predict the output first, then run them. Log every surprise.'});
+ add('sw','Flowcharts of a program','ex',45,{after:[s1],due:'2026-12-19',note:'Exam question: draw the flowchart of the program you are about to develop. Draw one for a small function from each assignment, then compare with the example flowchart.'});
+ var s2=add('sw','functools.partial: use and explain','ex',30,{after:[st[4]],due:'2026-12-16',note:'Exam: use partial() and explain it, as in the multiple-choice quiz case study. Write a 3-sentence explanation, then say it out loud until it comes out smoothly.'});
+ var s3=add('sw','Use cases and user stories','theory',30,{due:'2026-12-20',note:'Read the why first. Write 3 use cases and 5 user stories for a familiar app, then check them against the criteria: As a, I want, so that. Know actors, goals, acceptance criteria.'});
+ var sj=add('sw','Judge AI code and stories, debugging','ex',60,{after:[s3,st[4]],due:'2026-12-22',note:'Ask an AI for a user story and a function, then critique them in writing: what is vague, untestable or buggy? Match a small functionality to code and find the error.'});
+ var stt=add('sw','Testing','theory',30,{after:[st[4]],due:'2026-12-21',note:'Unit tests, test cases, edge cases. Write tests for your own assignment functions, including edge cases.'});
+ var sc=add('sw','Cheat sheet: first draft','review',60,{after:[s1,s2],due:'2026-12-22',note:'Write it yourself, it is half the learning. Put on it what you would look up: operator behaviour by data type, partial() syntax with a short example, the user story template and quality criteria, use case diagram notation, flowchart symbols, testing vocabulary. Leave off what you need to explain.'});
+ var sb=add('sw','Plant a bug and find it by reading','ex',40,{after:[sj],nb:'2026-12-23',due:'2027-01-03',note:'Plant a bug in your own assignment code, or swap with a classmate, and find it by reading the code before running it.'});
+ var sm1=add('sw','Mock 1: concept questions, timed','mock',60,{after:[sc,sj,stt],nb:'2026-12-27',due:'2027-01-05',note:'Mixed questions on operators, partial(), flowcharts, user stories, judging AI output, debugging and testing. Timed, with only your cheat sheet.'});
+ add('sw','Present out loud','review',40,{after:[sm1],due:'2027-01-06',note:'Explain each solution out loud as if presenting in class. Pure syntax is not tested, concepts are.'});
+ var sf=add('sw','Cheat sheet: final version','review',45,{after:[sm1],due:'2027-01-09',note:'Cut anything you did not use in the mock, tidy the layout and make it fit one page you can read quickly.'});
+ add('sw','Mock 2: concept questions, timed','mock',60,{after:[sf],nb:'2027-01-03',due:'2027-01-09',note:'A second timed run with only your final cheat sheet.'});
+ add('md','Mechanical Design 2 project work','ex',60,{due:'2026-12-13',note:'Project work for the Mechanical Design 2 course. Use this slot to move the project forward.'});
+ add('md','Mechanical Design 2 project work 2','ex',60,{nb:'2026-12-17',due:'2026-12-24',note:'Project work for the Mechanical Design 2 course.'});
+ add('md','Mechanical Design 2 project work 3','ex',60,{nb:'2026-12-26',due:'2027-01-02',note:'Project work for the Mechanical Design 2 course.'});
+ add('md','Mechanical Design 2 project work 4','ex',60,{nb:'2027-01-03',due:'2027-01-08',note:'Final push on the project.'});
+
+ add('aut','Write down the Automation exam format (ask in the lecture first)','review',20,{due:'2026-12-10',note:'Ask in the Automation lecture on Thursday 13:15: closed book, which task types, how long, how many points per part. Then write the answer on top of your AUT notes.'});
+ add('sw','Write down the Software Development exam format (ask in class first)','review',20,{due:'2026-12-14',note:'Ask in Monday\u2019s class or check Moodle: question types, cheat sheet rules, how long. Then write it on top of your SWD notes.'});
+ add('rev','Folder setup and Moodle sync','review',40,{due:'2026-12-13',note:'One folder per subject with notes, exercise sets and mock material. Download everything new from Moodle.'});
+ add('rev','Moodle sync, 2','review',20,{nb:'2026-12-20',due:'2026-12-20',note:'Download anything new from Moodle and put it in the right folder.'});
+ add('rev','Moodle sync, 3','review',20,{nb:'2027-01-03',due:'2027-01-03',note:'Download anything new from Moodle and put it in the right folder.'});
+ var q1=add('aut','Logic to PLC: truth table, Karnaugh map, FBD','theory',30,{due:'2026-12-10',note:'Read the why first. A switch circuit becomes a truth table, then a minimal expression, then FBD blocks. Practise the Karnaugh grouping rules.'});
+ var q1e=add('aut','Logic to FBD exercises','ex',75,{after:[q1],due:'2026-12-11',note:'From scratch on paper: connection diagram (S1, S2, S3), basement garage ventilation (G, Y, R), then 3 new circuits of your own. Truth table, K-map, minimal FBD.'});
+ var q2=add('aut','FBD memory: SR flip-flop, edges P and N, set and reset priority','theory',30,{after:[q1],due:'2026-12-12',note:'Read the why first. Know what S, R, Q do, which input wins, and what a rising and falling edge detector outputs.'});
+ var q2e=add('aut','FBD exercises: AC motor 1 and 2, railroad crossing','ex',75,{after:[q2],due:'2026-12-14',note:'From scratch on paper in FBD. First list every input and output with its address and write the logic as a sentence. AC motor with start and stop, AC motor with both directions and 3 lamps, railroad crossing with 4 sensors and edges.'});
+ [['2026-12-10','2026-12-13'],['2026-12-14','2026-12-17'],['2026-12-18','2026-12-21'],['2026-12-22','2026-12-26'],['2026-12-27','2027-01-01'],['2027-01-02','2027-01-07']].forEach(function(r,i){add('aut','Flashcard round '+(i+1),'review',30,{nb:r[0],due:r[1],note:'Run through all your cards: symbols, timer types, qualifiers, definitions. Do about 10 minutes every day, not only in this block, because closed book means everything has to be in your head.'})});
+ var q3=add('aut','Cycle time and reaction time','ex',40,{after:[q2],due:'2026-12-15',note:'Sketch the input and output data image over cycles n to n+3. Know the worst-case reaction time and why a short pulse can be missed.'});
+ var qtd=add('aut','Timing diagrams: TON, TOF and TP from memory','theory',40,{after:[q2],due:'2026-12-15',note:'Draw the timing diagram for each timer type until you can do it from memory. Then swap the timer type in one of your SFC or FBD exercises.'});
+ var q4=add('aut','SFC theory: steps, transitions, action qualifiers N and D, timers','theory',40,{after:[q2],due:'2026-12-16',note:'Read the why first. Initial step, transition conditions, N (while active), D (delayed), jumps back to step 1, parallel and alternative branches.'});
+ var q4a=add('aut','SFC exercises: traffic light control and construction traffic light','ex',75,{after:[q4],due:'2026-12-18',note:'From scratch on paper: list steps and transitions first, draw the sequence, then add actions. Timing diagram to SFC (15, 5, 2, 20, 4 s), then the construction traffic light with S0, S1, S2 and 10 s, 20 s delays.'});
+ var q4b=add('aut','SFC exercises: two milk vessels and furnace door','ex',75,{after:[q4a],due:'2026-12-20',note:'From scratch on paper: milk vessels with priority to vessel 1 and 5 s delay, then furnace door with M1, M2, H2, light barrier and interlock.'});
+ var q1r=add('aut','Redo FBD programs from a blank page','ex',45,{after:[q1e,q2e],nb:'2026-12-13',due:'2026-12-18',note:'Redo every FBD program two days after the first time, from a blank page and without help. Only counts as green if you solved it unaided. Check the spec line by line: initial state, emergency stop.'});
+ var q4r=add('aut','Redo SFC programs from a blank page','ex',45,{after:[q4a,q4b],nb:'2026-12-22',due:'2026-12-27',note:'Redo the SFC programs from a blank page. Then again one week after the first time.'});
+ var q5=add('aut','Mixed PLC practice 1: pick 3 unseen problems','ex',75,{after:[q1e,q2e,q4b],due:'2026-12-22',note:'One FBD, one SFC, one timing question. Timed, no notes.'});
+ var L=[1,2,3,4,5,6,7].map(function(n){return add('aut','Lecture '+n+' review','theory',30,{after:[q1],due:n<=3?'2026-12-16':'2026-12-22',note:'Skim the slides, list any topic not covered by the PLC exercises (NC and robots, fieldbus, communication), write one page of key terms.'})});
+ var q6=add('aut','Non-PLC lecture topics: practice questions','ex',60,{after:[L[3]],due:'2026-12-23',note:'Short-answer practice on the other lecture topics. Say each answer out loud in 2 sentences.'});
+ var qc1=add('aut','Concept cards: NC and robots','theory',40,{after:[L[3],L[4]],due:'2026-12-23',note:'Question on the front, answer in your own words on the back. Then explain each topic out loud in 2 minutes without notes. Anything you cannot explain goes back on a card.'});
+ var qc2=add('aut','Concept cards: industrial communication and fieldbus comparison','theory',40,{after:[L[5],L[6]],due:'2026-12-23',note:'Cards for the fieldbus types and what makes each one different. Memorise symbols, definitions and comparisons. Explain each out loud in 2 minutes.'});
+ add('aut','Cycle time practice, round 2','ex',30,{after:[q3],nb:'2026-12-20',due:'2026-12-30',note:'Do three cycle-time calculations from a blank page until they feel routine.'});
+ var qv1=add('aut','Spec variations 1: add a sensor, an emergency stop or a second motor','ex',60,{after:[q5],nb:'2026-12-23',due:'2027-01-03',note:'Take a program you solved and change the spec: add a second sensor, an emergency stop or a second motor. Redo it from a blank page.'});
+ var qv2=add('aut','Spec variations 2: swap the timer type, add a counter','ex',60,{after:[qv1],due:'2027-01-05',note:'Swap TON, TOF and TP, and add a counter. Redo from a blank page and draw the timing diagram.'});
+ var qm1=add('aut','Mock 1: full AUT exam, from scratch','mock',90,{after:[q5,q4r],nb:'2026-12-20',due:'2027-01-05',note:'Timed, from scratch, no notes. One FBD, one SFC, one cycle time question, plus theory questions.'});
+ var qm2=add('aut','Mock 2: full AUT exam, from scratch','mock',90,{after:[qm1,qv1],nb:'2026-12-31',due:'2027-01-08',note:'Timed, from scratch, no notes. Mark line by line against the spec.'});
+ add('aut','Blank-page sweep: every program solvable from blank','ex',60,{after:[qv2],nb:'2027-01-02',due:'2027-01-09',note:'Go through every program in your exercise list. Anything you cannot solve from a blank page goes back on the list for tomorrow.'});
+ add('aut','Mock 3: last full run','mock',90,{after:[qm2],nb:'2027-01-03',due:'2027-01-09',note:'One last timed run, then mark it.'});
+ add('rev','Wrap-up and plan to the exams','review',45,{nb:'2026-12-23',due:'2026-12-30',note:'Update every topic, list what still needs work before the exams.'});
+ add('rev','Final checkpoint review: buffer week plan','review',45,{nb:'2027-01-07',due:'2027-01-09',note:'Check every subject against its checkpoint. Use 10 to 15 January as buffer for anything that slipped, then sharpening only. The subject with the earliest exam gets the extra mock slots.'});
+
+ T.forEach(function(t){
+  if(t.subj==='aut'&&t.due&&t.due>='2026-12-10'&&t.due<='2026-12-24'&&!/exam format/.test(t.topic))t.due=addD(t.due,5);
+  if(t.subj==='sw'&&t.due&&t.due>='2026-12-17'&&t.due<='2026-12-24'&&!/Assignment|exam format/.test(t.topic))t.due=addD(t.due,4);
+ });
+ var WHY=[
+  [/toolkit/i,'Every later topic is just these moves repeated, so speed here pays back everywhere.'],
+  [/^2\.1/,'Partial derivatives show how an output changes when only one input moves. It is the base of errors, extrema and gradients.'],
+  [/^2\.2/,'Real measurements are never exact. This tells you how much your result can be off, worst and best case, and where a design is best.'],
+  [/^3\.1|^3\.2/,'ODEs describe how things change over time: motion, cooling, vibration. Solving one predicts the future of a system.'],
+  [/^4\.1/,'Integrals give area, volume, mass and centre of gravity. The same centre of gravity shows up in Eng Mech.'],
+  [/^4\.2/,'Gives the length of a curve or the mass of a bent wire, anything spread along a path.'],
+  [/^4\.3/,'Work done along a path and conservative fields. It is how force and energy meet in physics and engineering.'],
+  [/^1\.1/,'Linear systems are how you solve for unknown forces, as in trusses and support reactions.'],
+  [/^1\.2/,'The determinant tells you if a unique solution exists and the inverse solves the system in one step.'],
+  [/^1\.3/,'Eigenvalues are the principal directions of a system. They link to principal stresses and Mohr’s circle.'],
+  [/Formula recall/,'Formulas you can write from memory are free marks in the exam.'],
+  [/Logic to|Karnaugh|Logic to FBD/,'This is the exam’s most common starter task: turn a circuit or text into minimal PLC logic.'],
+  [/FBD|flip-flop/,'Memory and edges are what turn a simple gate into a real machine controller, like motors with start and stop.'],
+  [/SFC/,'Anything that runs in steps over time, like traffic lights and filling tanks, is written as an SFC in the exam.'],
+  [/Cycle time/,'A PLC only sees the world once per cycle. Short pulses can be missed, which is a classic exam question.'],
+  [/Flowchart/,'Exam question: draw the flowchart of the program you are about to build. Planning first avoids rewrites.'],
+  [/partial/,'It is directly on the exam. You must use it and explain it in your own words.'],
+  [/Use cases/,'The exam asks you to judge stories and use cases, so you need to know what a good one looks like.'],
+  [/debugging/,'Spotting the bug in code or AI output is a core exam skill, and a core job skill.'],
+  [/Testing/,'Testing shows how you prove code works, and it is on the exam list.'],
+  [/Data types/,'Wrong operators are the most common bug. Knowing them cold saves time everywhere.'],
+  [/Open book/,'In an open book exam, finding things fast is worth more than memorising.'],
+  [/exam example|Calculation exam|Lecture \d (Abs|Var|Stand|Intro)/,'Cost accounting exams are calculation heavy. Each method answers a different question about profit and cost.'],
+  [/Torsion/,'Shafts and drives twist. The same stress and strain ideas, just on a round bar, and power transmission is a favourite exam question.'],
+ [/V-M|deflection/,'Shear and moment diagrams tell you where a beam is most loaded, and deflection tells you if it is stiff enough. Both carry a lot of points.'],
+ [/^1\.3|^1\.4/,'Moments and distributed loads are the base of every equilibrium problem, so every later chapter reuses them.'],
+ [/^1\.6|^1\.7|^1\.9|Mohr|Stress|Strain|Constitutive|Bending|inertia/,'This is the part of Eng Mech where you feel shaky, so it carries the most gain for the exam.']
+ ];
+ var WD={md:'The project is part of the grade, so steady progress beats a last-minute rush.',maths:'Ties this topic to a real problem so it sticks.',em:'Every structure you ever design starts with these ideas.',cost:'Pricing and profit decisions depend on these numbers.',sw:'This is the core of what you present and get tested on.',aut:'Industrial machines run on these ideas.'};
+ var LINKS=[[/^1\.1/,'section-vectors-matrices-linear-systems.html'],[/^1\.2/,'section-determinants-inverse-matrices.html'],[/^1\.3/,'section-eigenvalues-eigenvectors.html'],[/^2\.1/,'section-functions-continuity-partial-derivatives.html'],[/^2\.2/,'section-error-propagation-taylor-extrema.html'],[/^3\.1/,'section-first-order-odes.html'],[/^3\.2/,'section-higher-order-linear-odes.html'],[/^4\.1/,'section-double-triple-integrals.html'],[/^4\.2/,'section-curves-scalar-line-integrals.html'],[/^4\.3/,'section-vector-fields-vectorial-line-integrals.html']];
+ T.forEach(function(t){if(t.subj==='maths'&&t.kind==='theory'){for(var li=0;li<LINKS.length;li++){if(LINKS[li][0].test(t.topic)){t.link='https://ulischlickewei.github.io/egm-maths2/'+LINKS[li][1];break}}}});
+ T.forEach(function(t){var w=null;for(var i=0;i<WHY.length;i++){if(WHY[i][0].test(t.topic)){w=WHY[i][1];break}}t.why=w||WD[t.subj]||''});
+ return T;
+}
+
+function seedClasses(){
+ return [
+  {id:'k1',title:'Eng Mechanics',dow:1,start:'08:15',end:'09:45',room:'G204',subj:'em'},
+  {id:'k2',title:'Software Dev',dow:1,start:'11:35',end:'13:05',room:'K010',subj:'sw'},
+  {id:'k3',title:'Mechanical Design 2',dow:2,start:'08:15',end:'11:25',room:'C204, G201',subj:'md'},
+  {id:'k4',title:'Eng Mechanics',dow:2,start:'13:15',end:'15:40',room:'G204',subj:'em'},
+  {id:'k5',title:'Software Dev',dow:3,start:'12:20',end:'14:00',room:'K010',subj:'sw'},
+  {id:'k6',title:'Cost Accounting',dow:4,start:'09:00',end:'12:20',room:'K115',subj:'cost'},
+  {id:'k7',title:'Automation Tech',dow:4,start:'13:15',end:'16:25',room:'G203',subj:'aut'},
+  {id:'k8',title:'Automation Tech',dow:5,start:'08:15',end:'13:05',room:'G307',subj:'aut'}];
+}
+
+var GYMPLAN={0:{from:'08:50',to:'10:30',pref:'08:50'},6:{from:'08:50',to:'10:30',pref:'08:50'},3:{from:'08:00',to:'10:30',pref:'08:00'},5:{from:'18:30',to:'21:30',pref:'19:45'}};
+function newState(now){
+ var today=dstr(now);
+ var st=Math.ceil((now.getHours()*60+now.getMinutes()+15)/5)*5;
+ return {v:22,created:today,startMin:st,updated:0,
+  settings:{dayStart:'08:00',dayEnd:'22:00',maxStudy:360,walkMin:15,busMin:10,goHomeGap:150,gymMin:65,library:true,libTo:'17:45',wkLibFrom:'11:00',wkLibTo:'16:00',dinnerMin:60,dinnerAt:'18:30',groceryMin:60,cleanMin:30,
+   gymDays:[6,0,3,5],gymPlan:GYMPLAN,groceryDays:[0,3],cleanDays:[6,3],lectureEnd:'2026-12-23'},
+  classes:seedClasses(),skip:[],events:[],tasks:seedTasks(),sessions:[],lifeDone:{},bonus:{},
+  pet:{name:'Kylie',xp:0,coins:0,hearts:5,heal:0,streak:0,best:0,owned:[],worn:[]},
+  settled:addD(today,-1),passes:{},log:[],claimed:[],
+  rewards:[{id:'r1',label:'Coffee and a pastry somewhere cosy',cost:60},{id:'r2',label:'Guilt-free movie night',cost:150},{id:'r3',label:'Something from my wishlist',cost:400},{id:'r4',label:'A full day off after the exams',cost:800}],
+  pledge:null,buddy:'',stake:''};
+}
+
+function subtractIv(free,bl){
+ var out=free.map(function(f){return {s:f.s,e:f.e,uni:f.uni}});
+ bl.forEach(function(b){var n=[];out.forEach(function(f){
+  if(b.e<=f.s||b.s>=f.e){n.push(f);return}
+  if(b.s>f.s)n.push({s:f.s,e:b.s,uni:f.uni});
+  if(b.e<f.e)n.push({s:b.e,e:f.e,uni:f.uni})});out=n});
+ return out.filter(function(f){return f.e-f.s>0});
+}
+
+function placeFlex(blocks,f){
+ function ok(s){if(s<f.from||s+f.mins>f.to)return false;return !blocks.some(function(b){return s<b.e&&s+f.mins>b.s})}
+ if(ok(f.pref))return f.pref;
+ var t;
+ for(t=f.pref+5;t+f.mins<=f.to;t+=5)if(ok(t))return t;
+ for(t=f.from;t<f.pref;t+=5)if(ok(t))return t;
+ return null;
+}
+
+function dayModel(S,date){
+ var st=S.settings,blocks=[],away=null,cap=st.maxStudy,win=[toM(st.dayStart),toM(st.dayEnd)];
+ var wd=new Date(date+'T12:00:00').getDay();if(wd===0||wd===6)cap=st.maxStudy+90;
+ var first=date===S.created?S.startMin:0;
+ S.events.forEach(function(ev){
+  var inr=ev.kind==='away'?(date>=ev.date&&date<=(ev.endDate||ev.date)):ev.date===date;
+  if(!inr)return;
+  if(ev.kind==='away'){away=ev;return}
+ });
+ if(away){win=[toM('09:00'),toM('20:00')];cap=away.studyMin==null?120:away.studyMin}
+ S.events.forEach(function(ev){
+  if(ev.kind==='away'||ev.date!==date)return;
+  if(ev.allDay){blocks.push({type:'event',s:win[0],e:win[1],title:ev.title,sub:'All day',id:ev.id,kind:ev.kind,allDay:true});cap=0;return}
+  var tr=ev.travel||0;
+  blocks.push({type:'event',s:toM(ev.start)-tr,e:toM(ev.end)+tr,core:[toM(ev.start),toM(ev.end)],title:ev.title,id:ev.id,kind:ev.kind,travel:tr});
+ });
+ var uni=[],lateDay=false;
+ if(!away&&date<=st.lectureEnd){
+  var cls=S.classes.filter(function(c){return c.dow===dowOf(date)&&S.skip.indexOf(c.id+'@'+date)<0}).sort(function(a,b){return toM(a.start)-toM(b.start)});
+  cls.forEach(function(c){blocks.push({type:'class',s:toM(c.start),e:toM(c.end),title:c.title,sub:c.room,subj:c.subj,cid:c.id})});
+  if(cls.length){
+   var w=st.walkMin,spanStart=toM(cls[0].start);
+   var dwA=dowOf(date),gpA=(st.gymPlan||GYMPLAN)[dwA],gymAM=st.gymDays.indexOf(dwA)>=0&&gpA&&toM(gpA.pref)<toM('12:00'),arr=toM(st.libArrive||'09:00');
+   if(st.library&&!gymAM&&spanStart-arr>=60&&arr-w>=toM(st.dayStart||'08:00')-w){spanStart=arr;win[0]=Math.max(win[0],arr-w)}
+   var ocG=S.once&&S.once[date];
+   if(ocG&&ocG.go){spanStart=toM(ocG.go)+w;win[0]=Math.max(win[0],toM(ocG.go))}
+   blocks.push({type:'walk',s:spanStart-w,e:spanStart,title:'Walk to uni'});
+   for(var i=0;i<cls.length;i++){
+    var cur=cls[i],nx=cls[i+1];
+    if(nx&&toM(nx.start)-toM(cur.end)>=st.goHomeGap){
+     blocks.push({type:'walk',s:toM(cur.end),e:toM(cur.end)+w,title:'Walk home'});
+     blocks.push({type:'walk',s:toM(nx.start)-w,e:toM(nx.start),title:'Walk to uni'});
+     uni.push([spanStart,toM(cur.end)]);spanStart=toM(nx.start);
+    }
+   }
+   var last=cls[cls.length-1],homeAt=toM(last.end),lt=toM(st.libTo||'17:45');
+   var dw0=dowOf(date),gp0=(st.gymPlan||GYMPLAN)[dw0],gymEve=st.gymDays.indexOf(dw0)>=0&&gp0&&toM(gp0.pref)>=toM('16:00');
+   var ocL=S.once&&S.once[date];
+   lateDay=!!(st.library&&st.libLate!==''&&((st.groceryDays.indexOf(dw0)<0&&st.cleanDays.indexOf(dw0)<0&&!gymEve)||(ocL&&ocL.late)));
+   if(lateDay){lt=toM(st.libLate||'21:30');cap=Math.max(cap,st.maxStudy+60)}
+   if(st.library&&lt-homeAt>=45&&lt-homeAt<=720)homeAt=lt;
+   var oc=S.once&&S.once[date];
+   if(oc&&oc.arrive){
+    var ar2=toM(oc.arrive);
+    blocks.push({type:'walk',s:toM(last.end),e:toM(last.end)+w,title:'Walk home'});uni.push([spanStart,toM(last.end)]);
+    blocks.push({type:'walk',s:ar2-w,e:ar2,title:'Walk to uni'});blocks.push({type:'walk',s:lt,e:lt+w,title:'Walk home'});uni.push([ar2,lt]);
+   }else{
+    blocks.push({type:'walk',s:homeAt,e:homeAt+w,title:'Walk home'});
+    uni.push([spanStart,homeAt]);
+   }
+  }
+ }
+ if(!away&&st.library&&(dowOf(date)===0||dowOf(date)===6)&&!blocks.some(function(b){return b.allDay})){
+  var wf=toM(st.wkLibFrom||'11:00'),wt=toM(st.wkLibTo||'16:00');
+  if(wf>=first){blocks.push({type:'walk',s:wf-st.walkMin,e:wf,title:'Walk to library'});blocks.push({type:'walk',s:wt,e:wt+st.walkMin,title:'Walk home'});uni.push([wf,wt])}
+ }
+ if(!away&&!blocks.some(function(b){return b.allDay})){
+  var dw=dowOf(date),wk=dw===0||dw===6;
+  var oc2=S.once&&S.once[date];
+  var flex=[
+   {key:'dinner',title:lateDay?'Dinner at uni (bring it packed)':'Cook and dinner',icon:'pot',mins:lateDay?45:st.dinnerMin,from:Math.max(first,toM('17:30')),to:toM('20:45'),pref:toM(st.dinnerAt),cat:'home'},
+   {key:'lunch',title:'Lunch break',icon:'pot',mins:40,from:Math.max(first,toM((oc2&&oc2.lunch)?'11:00':'11:30')),to:toM('14:45'),pref:toM((oc2&&oc2.lunch)||'12:30'),cat:'body'}];
+  var oc2=S.once&&S.once[date];if((st.gymDays.indexOf(dw)>=0||(oc2&&oc2.gym))&&!(oc2&&oc2.nogym)){var gp=(oc2&&oc2.gym)||(st.gymPlan||GYMPLAN)[dw]||{from:'13:30',to:'21:15',pref:'17:00'};flex.push({key:'gym',title:'Gym',sub:'includes the '+st.busMin+' min bus each way and a shower',icon:'dumbbell',mins:st.gymMin+2*st.busMin,from:Math.max(first,toM(gp.from)),to:toM(gp.to),pref:toM(gp.pref),cat:'body'})}
+  if(st.groceryDays.indexOf(dw)>=0&&!(oc2&&oc2.late))flex.push({key:'groceries',title:'Groceries',icon:'bag',mins:st.groceryMin,from:Math.max(first,toM('09:30')),to:toM('20:30'),pref:wk?toM('11:00'):toM('17:30'),cat:'home'});
+  if(st.cleanDays.indexOf(dw)>=0&&!(oc2&&oc2.late))flex.push({key:'cleaning',title:'Tidy and clean the flat',icon:'home',mins:st.cleanMin,from:Math.max(first,toM('09:30')),to:toM('21:30'),pref:wk?toM('15:00'):toM('17:30'),cat:'home'});
+  flex.forEach(function(f){
+   var s=placeFlex(blocks,f);
+   if(s!=null)blocks.push({type:'life',key:f.key,s:s,e:s+f.mins,title:f.title,sub:f.sub||'',icon:f.icon,cat:f.cat,date:date});
+  });
+  if(oc2&&oc2.extra)oc2.extra.forEach(function(x,i){blocks.push({type:'life',key:'x'+i,s:toM(x.s),e:toM(x.e),title:x.title,sub:x.sub||'',icon:x.icon||'home',cat:x.cat||'home',date:date})});
+  var we=toM(st.dayEnd);
+  blocks.push({type:'life',key:'wind',s:we,e:we+30,title:'Wind down, phone away',sub:'Protect your sleep',icon:'moon',cat:'body',date:date});
+ }
+ blocks.sort(function(a,b){return a.s-b.s||a.e-b.e});
+ win=[Math.max(win[0],first),win[1]];
+ var free=win[1]>win[0]?[{s:win[0],e:win[1]}]:[];
+ free=subtractIv(free,blocks);
+ free.forEach(function(f){f.uni=uni.some(function(u){return f.s>=u[0]&&f.e<=u[1]})});
+ if(S.capBoost&&S.capBoost[date])cap=Math.max(cap,S.capBoost[date]);
+ if(S.capMax&&S.capMax[date]!=null)cap=Math.min(cap,S.capMax[date]);
+ return {date:date,win:win,cap:cap,away:away,blocks:blocks,free:free};
+}
+
+function markMissed(S,now){
+ var today=dstr(now),nm=now.getHours()*60+now.getMinutes(),ch=false;
+ S.sessions.forEach(function(x){
+  if(x.status==='todo'&&(x.date<today||(x.date===today&&x.e<=nm))){x.status='missed';x.needsAck=true;ch=true}
+ });
+ return ch;
+}
+
+function planAll(S,now){
+ var today=dstr(now),nm=now.getHours()*60+now.getMinutes();
+ var kept=S.sessions.filter(function(x){return x.status!=='todo'||(x.date===today&&x.s<=nm&&x.e>nm)});
+ var keptLoad={},lastKept={};
+ kept.forEach(function(x){if(x.status==='todo'||x.status==='running'){keptLoad[x.taskId]=(keptLoad[x.taskId]||0)+(x.e-x.s);lastKept[x.taskId]=Math.max(lastKept[x.taskId]||-1,dayIdx(x.date)*1440+x.e)}});
+ S.tasks.forEach(function(t){var r0=t.mins-t.done-(keptLoad[t.id]||0);if(r0>0&&r0<10&&t.done>0&&!(keptLoad[t.id]>0))t.done=t.mins});
+ var T=S.tasks.map(function(t){return {t:t,need:Math.max(0,t.mins-t.done-(keptLoad[t.id]||0)),lastEnd:lastKept[t.id]||-1}});
+ var tmap={};T.forEach(function(x){tmap[x.t.id]=x});
+ var bySubj={};T.forEach(function(x){(bySubj[x.t.subj]=bySubj[x.t.subj]||[]).push(x)});
+ var out=[],seq=0;
+ function pick(date,abs,placed,prev){
+  var el=[],sj;
+  for(sj in bySubj){
+   var arr=bySubj[sj],first=-1,i;
+   for(i=0;i<arr.length;i++)if(arr[i].need>0){first=i;break}
+   if(first<0)continue;
+   var cnt=0;
+   for(i=first;i<arr.length&&cnt<3;i++){
+    var x=arr[i];
+    if(x.need<=0)continue;
+    if(x.t.notBefore&&date<x.t.notBefore)continue;
+    if(S.hold&&S.hold[date]&&S.hold[date].indexOf(x.t.id)>=0)continue;
+    if(!x.t.after.every(function(id){var p=tmap[id];return !p||(p.need<=0&&p.lastEnd<=abs)}))continue;
+    el.push(x);cnt++;
+   }
+   for(;i<arr.length;i++){
+    var x2=arr[i];
+    if(x2.need<=0||!x2.t.due||dayIdx(x2.t.due)-dayIdx(date)>2)continue;
+    if(x2.t.notBefore&&date<x2.t.notBefore)continue;
+    if(S.hold&&S.hold[date]&&S.hold[date].indexOf(x2.t.id)>=0)continue;
+    if(!x2.t.after.every(function(id){var p=tmap[id];return !p||(p.need<=0&&p.lastEnd<=abs)}))continue;
+    el.push(x2);
+   }
+  }
+  if(!el.length)return null;
+  function slack(x){return x.t.due?dayIdx(x.t.due)-dayIdx(date):99}
+  var urg=el.filter(function(x){return slack(x)<=2});
+  var g1=el.filter(function(x){return SUBJ[x.t.subj].p===1}),g2=el.filter(function(x){return SUBJ[x.t.subj].p!==1});
+  var grp=urg.length?urg:((seq%3===2)?(g2.length?g2:g1):(g1.length?g1:g2));
+  var best=null,bs=-1;
+  if(urg.length){var ms=Math.min.apply(null,urg.map(slack));grp=urg.filter(function(x){return slack(x)<=ms+1})}
+  grp.forEach(function(x){
+   var s=x.t.subj,rem=sumBy(bySubj[s],function(y){return y.need});
+   var sl=slack(x),boost=sl<=0?60:sl<=2?12:sl<=5?3:sl<=9?1.6:1;
+   var sc=rem*(prev===s?0.6:1)/(1+(placed[s]||0)/90)*boost;
+   if(sc>bs){bs=sc;best=x}
+  });
+  return best;
+ }
+ dayList(today,ENDD).forEach(function(date){
+  var dm=dayModel(S,date);
+  var keptHere=kept.filter(function(x){return x.date===date});
+  var cap=dm.cap-sumBy(keptHere.filter(function(x){return x.status==='done'||x.status==='running'||x.status==='todo'}),function(x){return x.status==='done'?(x.credit||0):(x.e-x.s)});
+  if(cap<30)return;
+  var free=subtractIv(dm.free,keptHere.filter(function(x){return x.status!=='missed'&&x.status!=='passed'}).map(function(x){return {s:x.s,e:x.e}}));
+  if(date===today)free=subtractIv(free,[{s:0,e:Math.ceil((nm+10)/5)*5}]);
+  if(S.rest&&S.rest[date]!=null)free=subtractIv(free,[{s:S.rest[date],e:1440}]);
+  if(S.block&&S.block[date])free=subtractIv(free,S.block[date]);
+  var placed={},prev=null;
+  free.forEach(function(iv){
+   var cur=iv.s;
+   while(cap>=30&&iv.e-cur>=30){
+    var abs=dayIdx(date)*1440+cur;
+    var p=pick(date,abs,placed,prev);
+    if(!p)break;
+    var n=Math.ceil(p.need/90),size=Math.min(p.need,Math.ceil(p.need/n/5)*5);
+    var room=Math.min(iv.e-cur,cap),len=Math.min(size,room);
+    if(p.need-len>0&&p.need-len<20&&p.need<=room)len=p.need;
+    out.push({id:'s'+rid(),date:date,s:cur,e:cur+len,taskId:p.t.id,subj:p.t.subj,status:'todo',uni:!!iv.uni});
+    p.need-=len;p.lastEnd=abs+len;cap-=len;placed[p.t.subj]=(placed[p.t.subj]||0)+len;prev=p.t.subj;seq++;
+    cur+=len+(len>=45?10:5);
+   }
+  });
+ });
+ S.sessions=kept.concat(out).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.s-b.s});
+ S.overflow=sumBy(T,function(x){return x.need});
+ return S;
+}
+
+function levelOf(xp){
+ var lv=1,need=120;
+ while(xp>=need){xp-=need;lv++;need=Math.round(need*1.17)}
+ return {level:lv,cur:xp,need:need};
+}
+var TITLES=['Baby bow','Study babe','Pink planner','Cute and focused','Library it-girl','Main character','Grade glow-up','Boss babe','Top of the class','Queen of 1.0','Kylie the legend'];
+var SHOP=[
+ {id:'bow',name:'Pink bow',cost:40,min:1},{id:'sunnies',name:'Heart sunnies',cost:90,min:2},{id:'pearls',name:'Pearl necklace',cost:140,min:3},
+ {id:'phones',name:'Headphones',cost:180,min:4},{id:'puppy',name:'Puppy',cost:260,min:4,big:1},{id:'heels',name:'Pink heels',cost:340,min:5,big:1},
+ {id:'bag',name:'Designer bag',cost:480,min:6,big:1},{id:'tiara',name:'Tiara',cost:650,min:8,big:1}];
+var QUOTES=['You got this, girl!','Main character energy. One more session.','Study now, glow later.','Smart is the new pretty. Lock in.','Future 1.0 girl in the making.','One session at a time, babe.','Soft girl, strong grades.','Your future self is already proud.','Be the girl who shows up.','Pretty, smart and unstoppable.','Tiny steps, big grades.','Make it a 1.0 kind of day.','Hot girl study season.','Slay the syllabus.'];
+function kyQuote(){var n=new Date();return QUOTES[(n.getDate()*7+n.getHours()+n.getMonth())%QUOTES.length]}
+
+function awardSession(S,x,credit,conf){
+ var t=S.tasks.filter(function(q){return q.id===x.taskId})[0];
+ var xp=Math.round(credit/3*(SUBJ[x.subj].p===1?1.25:1)*(t&&t.kind==='mock'?1.4:1));
+ var coins=Math.round(xp/2);
+ S.pet.xp+=xp;S.pet.coins+=coins;
+ S.pet.heal=(S.pet.heal||0)+1;
+ if(S.pet.heal>=2){S.pet.heal=0;if(S.pet.hearts<5)S.pet.hearts++}
+ if(t){t.done+=credit;
+  if(conf&&conf<=2&&t.kind!=='review'&&!t.reviewAdded){
+   t.reviewAdded=true;
+   var idx=S.tasks.indexOf(t);
+   S.tasks.splice(idx+1,0,{id:t.subj+'r'+rid(),subj:t.subj,topic:'Redo shaky parts: '+t.topic,kind:'review',mins:30,done:0,after:[t.id],notBefore:null,note:'You rated this a '+conf+'. Redo the questions you got wrong.'});
+  }}
+ return {xp:xp,coins:coins};
+}
+
+function perfectBonus(S,date){
+ if(S.bonus[date])return null;
+ var ss=S.sessions.filter(function(x){return x.date===date});
+ if(!ss.length||ss.some(function(x){return x.status==='todo'||x.status==='running'}))return null;
+ if(ss.some(function(x){return x.status==='missed'}))return null;
+ S.bonus[date]=1;
+ var coins=10+Math.min(S.pet.streak+1,7)*5;
+ S.pet.xp+=30;S.pet.coins+=coins;
+ return {xp:30,coins:coins};
+}
+
+function settleDays(S,now){
+ var y=addD(dstr(now),-1);
+ dayList(addD(S.settled,1),y).forEach(function(d){
+  var ss=S.sessions.filter(function(x){return x.date===d});
+  if(ss.length){
+   if(ss.every(function(x){return x.status==='done'||x.status==='passed'})){S.pet.streak++;S.pet.best=Math.max(S.pet.best,S.pet.streak)}
+   else S.pet.streak=0;
+  }
+ });
+ if(y>S.settled)S.settled=y;
+}
+
+function summary(S,date){
+ var dm=dayModel(S,date),cls=0,walk=0,life=0,soc=0;
+ dm.blocks.forEach(function(b){var d=b.e-b.s;
+  if(b.type==='class')cls+=d;else if(b.type==='walk')walk+=d;
+  else if(b.type==='life'&&b.key!=='wind')life+=d;else if(b.type==='event')soc+=d});
+ var ss=S.sessions.filter(function(x){return x.date===date&&x.status!=='missed'&&x.status!=='passed'});
+ var study=sumBy(ss,function(x){return x.e-x.s});
+ var left=sumBy(ss.filter(function(x){return x.status==='todo'||x.status==='running'}),function(x){return x.e-x.s});
+ var done=ss.filter(function(x){return x.status==='done'}).length;
+ var win=dm.win[1]-dm.win[0];
+ var free=Math.max(0,win-(dm.away?0:0)-sumBy(dm.blocks.filter(function(b){return b.key!=='wind'}),function(b){return Math.max(0,Math.min(b.e,dm.win[1])-Math.max(b.s,dm.win[0]))})-study);
+ return {dm:dm,cls:cls,walk:walk,life:life,soc:soc,study:study,left:left,done:done,free:free,win:win,n:ss.length};
+}
+
+function buildICS(S,now){
+ function e(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+ var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kylie Study Nest//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+ var stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ function dt(d,m){return d.replace(/-/g,'')+'T'+pad(Math.floor(m/60))+pad(m%60)+'00'}
+ S.sessions.filter(function(x){return x.status==='todo'}).forEach(function(x){
+  var t=S.tasks.filter(function(q){return q.id===x.taskId})[0]||{topic:'Study',kind:'ex',note:''};
+  L.push('BEGIN:VEVENT','UID:'+x.id+'@pip-study-nest','DTSTAMP:'+stamp,'DTSTART:'+dt(x.date,x.s),'DTEND:'+dt(x.date,x.e),
+   'SUMMARY:'+e('Study: '+SUBJ[x.subj].name+' '+(KIND[t.kind]||'')+' - '+t.topic),'DESCRIPTION:'+e((t.note||'')+'\nOpen Kylie and press Lock in.'),
+   'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Study block in 10 minutes','TRIGGER:-PT10M','END:VALARM',
+   'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Lock in now. Kylie is waiting.','TRIGGER:PT0M','END:VALARM','END:VEVENT');
+ });
+ L.push('END:VCALENDAR');
+ return L.join('\r\n');
+}
+</script>
+<script id="ui">
+'use strict';
+var LS='pip-study-nest-v1';
+var S=null,view='today',selDate=null,db=null,dbDoc=null,saveT=null,saving=false,dirty=false,syncState='local',modalBlocking=false,focusT=null,confSel=0;
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var $=function(id){return document.getElementById(id)};
+var IC={
+ flame:'<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
+ heart:'<path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/>',
+ coin:'<circle cx="12" cy="12" r="8.500"/><path d="M12 8v8M9.500 10.500h4a1.500 1.500 0 0 1 0 3h-3"/>',
+ star:'<path d="M12 3l2.800 5.700 6.200.9-4.500 4.400 1.100 6.200L12 17.200 6.400 20.200l1.100-6.200L3 9.600l6.200-.9z"/>',
+ book:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
+ dumbbell:'<path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/>',
+ home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
+ bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+ pot:'<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M8 6c0-1.500 1-1.500 1-3M12 6c0-1.500 1-1.500 1-3"/>',
+ walk:'<circle cx="13" cy="5" r="2"/><path d="M12 8l-2 5 3 2v5M12 8l3 3 2 1M10 13l-3 3"/>',
+ school:'<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.500V16c2 2 8 2 10 0v-4.500"/>',
+ users:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M3 20a6 6 0 0 1 12 0M15 15a5 5 0 0 1 6 5"/>',
+ train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/>',
+ check:'<path d="M5 12.500l4.500 4.500L19 7"/>',
+ play:'<path d="M8 5l11 7-11 7z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ gift:'<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M4 13h16M12 9c-3 0-4-4-1-4s1 4 1 4zm0 0c3 0 4-4 1-4s-1 4-1 4z"/>',
+ moon:'<path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/>',
+ sliders:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+ minus:'<path d="M5 12h14"/>'};
+var ic=function(n,c){return '<svg class="ic '+(c||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>'};
+var fmtDay=function(d){return new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'}).format(pd(d))};
+var wd=function(d){return new Intl.DateTimeFormat('en-GB',{weekday:'short'}).format(pd(d))};
+var taskOf=function(id){return S.tasks.filter(function(t){return t.id===id})[0]};
+var nowD=function(){return new Date()};
+var nowM=function(){var n=nowD();return n.getHours()*60+n.getMinutes()};
+
+/* ---------- storage ---------- */
+function loadLocal(){try{var r=localStorage.getItem(LS);if(r)return JSON.parse(r)}catch(e){}return null}
+function persist(){S.updated=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,900)}
+async function flush(){
+ if(!dbDoc||saving||!dirty)return;
+ saving=true;dirty=false;
+ try{await dbDoc.set({state:JSON.stringify(S),updated:S.updated});syncState='cloud'}catch(e){syncState='local'}
+ saving=false;if(dirty)flush();
+}
+async function connect(){
+ try{
+  if(!window.claude||!window.claude.use)return;
+  var res=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+  if(!res[0]||!res[1])return;
+  var id=await res[1].id();if(!id)return;
+  db=res[0];dbDoc=db.doc('data/users/'+id+'/state');
+  var snap=await dbDoc.get();
+  if(snap.exists){
+   var r=snap.data(),remote=JSON.parse(r.state);
+   if((r.updated||0)>(S.updated||0)){S=remote;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}boot2();render()}
+   else{dirty=true;flush()}
+  }else{dirty=true;flush()}
+  syncState='cloud';if(view==='setup')render();
+ }catch(e){}
+}
+
+/* ---------- core actions ---------- */
+function replan(){planAll(S,nowD());persist()}
+function reseedTasks(){
+  var fresh=seedTasks(),key=function(t){return t.subj+'|'+t.topic+'|'+t.kind},map={},old={},cust=[];
+  fresh.forEach(function(t){map[key(t)]=t});
+  (S.tasks||[]).forEach(function(t){var f=map[key(t)];if(f){old[t.id]=f.id;f.done=t.done||0;if(t.reviewAdded)f.reviewAdded=t.reviewAdded}else if(/^(maths|em|cost|sw|aut|md|rev)\d+$/.test(t.id)||t.id==='m21b'){old[t.id]=null}else{cust.push(t)}});
+  cust.forEach(function(t){var c=JSON.parse(JSON.stringify(t));c.after=(c.after||[]).map(function(id){return old[id]}).filter(Boolean);old[t.id]=c.id;fresh.push(c)});
+  S.sessions=(S.sessions||[]).filter(function(x){return x.status!=='todo'&&old[x.taskId]}).map(function(x){x.taskId=old[x.taskId];return x});
+  S.tasks=fresh;S.hold={};S.settings.lectureEnd='2026-12-23';
+}
+function migrate(){
+ if(S.v===21){
+  var mp={scarf:'pearls',glasses:'sunnies',crown:'tiara',beanie:null};
+  ['owned','worn'].forEach(function(k){S.pet[k]=(S.pet[k]||[]).map(function(i){return i in mp?mp[i]:i}).filter(function(i,ix,a){return i&&a.indexOf(i)===ix})});
+  S.pet.name='Kylie';S.v=22;return
+ }
+ if(S.v===20){
+  var n20=nowD();reseedTasks();
+  S.events=S.events||[];
+  [['2026-12-24','Christmas off'],['2026-12-25','Christmas off'],['2026-12-26','Christmas off'],['2027-01-01','New Year off']].forEach(function(o,i){
+   if(!S.events.some(function(e){return e.id==='off'+i}))S.events.push({id:'off'+i,kind:'social',title:o[1],date:o[0],endDate:o[0],allDay:true,start:'00:00',end:'23:59',travel:0})});
+  S.capMax=S.capMax||{};S.capMax['2026-12-23']=240;S.capMax['2026-12-31']=240;
+  S.settings.maxStudy=Math.max(S.settings.maxStudy||360,420);
+  S.v=21;planAll(S,n20);migrate();return
+ }
+ if(S.v===19){S.v=20;migrate();return}
+ if(S.v===18){S.v=19;migrate();return}
+ if(S.v===17){
+  var n17=nowD();
+  if(dstr(n17)<='2026-12-09'){
+   if(S.skip.indexOf('k5@2026-12-09')<0)S.skip.push('k5@2026-12-09');
+   if(!S.events.some(function(e){return e.id==='ementee1'}))S.events.push({id:'ementee1',kind:'social',title:'Mentee meeting (buffer, end time open)',date:'2026-12-09',endDate:'2026-12-09',allDay:false,start:'15:00',end:'16:00',travel:10});
+   S.capBoost=S.capBoost||{};S.capBoost['2026-12-09']=S.settings.maxStudy+60;
+  }
+  S.v=18;migrate();return
+ }
+ if(S.v===16){
+  S.v=17;migrate();return
+ }
+ if(S.v===15){
+  var n15=nowD();
+  if(dstr(n15)==='2026-12-09'){S.sessions=S.sessions.filter(function(x){return !(x.date==='2026-12-09'&&x.s<840&&((x.status==='missed'&&x.needsAck)||x.status==='todo'))})}
+  S.v=16;migrate();return
+ }
+ if(S.v===14){
+  var n14=nowD();S.once=S.once||{};
+  if(dstr(n14)<='2026-12-09')S.once['2026-12-09']=Object.assign(S.once['2026-12-09']||{},{late:true,nogym:true,go:'11:20',lunch:'11:35',extra:[
+   {s:'09:15',e:'09:45',title:'Easy start, then up on the dot',sub:'Relax guilt-free. Phone away at 09:45',icon:'moon',cat:'body'},
+   {s:'09:45',e:'10:20',title:'Clear dishes and tidy your room',sub:'Dishes first, then the desk and floor',icon:'home',cat:'home'},
+   {s:'10:20',e:'11:05',title:'Shower and hair',icon:'moon',cat:'body'},
+   {s:'11:05',e:'11:20',title:'Pack lunch and bag',sub:'Dinner too, you are staying late',icon:'bag',cat:'home'}]});
+  S.v=15;migrate();return
+ }
+ if(S.v===13){
+  var n13=nowD();S.once=S.once||{};
+  if(dstr(n13)<='2026-12-09')S.once['2026-12-09']=Object.assign(S.once['2026-12-09']||{},{late:true});
+  S.v=14;migrate();return
+ }
+ if(S.v===12){
+  var n12=nowD(),t12=dstr(n12),m12=n12.getHours()*60+n12.getMinutes();S.hold=S.hold||{};S.rest=S.rest||{};
+  S.sessions=S.sessions.filter(function(x){
+   if(x.status==='missed'&&x.needsAck&&(x.date>t12||(x.date===t12&&x.s>m12))){
+    (S.hold[x.date]=S.hold[x.date]||[]).push(x.taskId);
+    if(x.date===t12)S.rest[t12]=Math.min(S.rest[t12]==null?1e9:S.rest[t12],x.s);
+    return false}
+   return true});
+  S.passes=S.passes||{};S.passes[weekKey(t12)]=0;
+  S.v=13;planAll(S,n12);return
+ }
+ if(S.v===11){
+  var n11=nowD();S.passes=S.passes||{};S.passes[weekKey(dstr(n11))]=0;S.pet.hearts=5;S.pet.heal=0;
+  S.sessions.forEach(function(x){if(x.status==='missed'&&x.needsAck&&x.date<=dstr(n11)){x.status='passed';x.needsAck=false}});
+  S.v=12;migrate();return
+ }
+ if(S.v===10){
+  if(dstr(nowD())<='2026-12-08'&&S.skip.indexOf('k4@2026-12-08')<0)S.skip.push('k4@2026-12-08');
+  S.v=11;migrate();return
+ }
+ if(S.v===9){
+  S.classes.forEach(function(c){if(c.id==='k3'){c.title='Mechanical Design 2';c.subj='md'}});
+  S.tasks.forEach(function(t){if(t.topic==='Mechanical Design 2 project work'){t.subj='md'}if(t.subj==='md'&&!t.why)t.why='The project is part of the grade, so steady progress beats a last-minute rush.'});
+  S.once=S.once||{};
+  if(dstr(nowD())<='2026-12-08')S.once['2026-12-08']={lunch:'11:30'};
+  var i21=-1,e21=null;
+  S.tasks.forEach(function(t,i){if(t.subj==='maths'&&t.topic==='2.1 Functions, continuity & partial derivatives'){if(t.kind==='theory')i21=i;else if(t.kind==='ex')e21=t}});
+  if(i21>=0&&e21&&!S.tasks.some(function(t){return t.id==='m21b'})){
+   var th21=S.tasks[i21];
+   S.tasks.splice(i21+1,0,{id:'m21b',subj:'maths',topic:th21.topic+', second pass',kind:'theory',mins:40,done:0,after:[th21.id],notBefore:null,note:'Second pass. Reread the theory with the exercise sheet open next to it. For each definition, find the exercise that uses it. Redo two worked examples from the notes without looking, then copy the formulas onto one page.',why:th21.why||'',link:th21.link||''});
+   if(e21.after.indexOf('m21b')<0)e21.after.push('m21b');
+  }
+  S.v=10;migrate();return
+ }
+ if(S.v===8){
+  var seen={};
+  S.sessions.forEach(function(x){if(x.status==='passed')seen[x.date+'|'+x.s+'|'+x.e+'|'+x.taskId]=1});
+  S.sessions=S.sessions.filter(function(x){return !(x.status==='missed'&&seen[x.date+'|'+x.s+'|'+x.e+'|'+x.taskId])});
+  var n8=nowD(),t8=dstr(n8);S.hold=S.hold||{};S.rest=S.rest||{};
+  S.sessions.forEach(function(x){if(x.date===t8&&x.status==='passed'){(S.hold[t8]=S.hold[t8]||[]).indexOf(x.taskId)<0&&S.hold[t8].push(x.taskId)}});
+  if(t8==='2026-12-07'&&n8.getHours()*60+n8.getMinutes()>=1140)S.rest[t8]=Math.ceil((n8.getHours()*60+n8.getMinutes()+10)/5)*5;
+  S.v=9;migrate();return
+ }
+ if(S.v===7){
+  var fl=seedTasks(),ml={};fl.forEach(function(t){ml[t.subj+'|'+t.topic+'|'+t.kind]=t});
+  S.tasks.forEach(function(t){var f=ml[t.subj+'|'+t.topic+'|'+t.kind];if(f&&f.link)t.link=f.link});
+  S.v=8;migrate();return
+ }
+ if(S.v===6){
+  var fr=seedTasks(),mp={};fr.forEach(function(t){mp[t.subj+'|'+t.topic+'|'+t.kind]=t});
+  S.tasks.forEach(function(t){var f=mp[t.subj+'|'+t.topic+'|'+t.kind];if(f){t.note=f.note;t.why=f.why;if(f.link)t.link=f.link}});
+  S.v=7;migrate();return
+ }
+ if(S.v===5){
+  var n5=nowD();S.capBoost=S.capBoost||{};
+  if(dstr(n5)==='2026-12-07')S.capBoost['2026-12-07']=720;
+  S.v=6;migrate();return
+ }
+ if(S.v===4){
+  var n0=nowD(),t0=dstr(n0);
+  S.sessions=S.sessions.filter(function(x){return !(x.date<t0&&(x.status==='missed'||x.status==='todo'))});
+  S.created=t0;S.startMin=Math.ceil((n0.getHours()*60+n0.getMinutes()+15)/5)*5;S.settled=addD(t0,-1);
+  if(t0==='2026-12-07'&&S.skip.indexOf('k1@2026-12-07')<0)S.skip.push('k1@2026-12-07');
+  S.v=5;planAll(S,n0);migrate();return
+ }
+ if(S.v===3){S.settings.gymPlan=GYMPLAN;S.v=4}
+ if(S.v>=4&&S.v<=12){migrate();return}
+ if(S.v<3){
+  if(S.v>=2){var st=S.settings;st.gymDays=[6,0,3,5];st.gymPlan=GYMPLAN;st.gymMin=65;st.library=true;st.libTo='17:45';st.wkLibFrom='11:00';st.wkLibTo='16:00';S.v=4;planAll(S,nowD());return}
+ }
+ if(S.v>=2)return;
+ var fresh=seedTasks(),key=function(t){return t.subj+'|'+t.topic+'|'+t.kind},map={},old={};
+ fresh.forEach(function(t){map[key(t)]=t});
+ (S.tasks||[]).forEach(function(t){var f=map[key(t)];old[t.id]=f?f.id:null;if(f){f.done=t.done||0;if(t.reviewAdded)f.reviewAdded=t.reviewAdded}else if(/^[a-z]+\d+$/.test(t.id)){old[t.id]=null}else{var c=JSON.parse(JSON.stringify(t));c.after=[];fresh.push(c);old[t.id]=c.id}});
+ S.sessions=(S.sessions||[]).filter(function(x){return x.status!=='todo'&&old[x.taskId]}).map(function(x){x.taskId=old[x.taskId];return x});
+ S.tasks=fresh;S.v=4;S.settings.gymDays=[6,0,3,5];S.settings.gymPlan=GYMPLAN;S.settings.gymMin=65;S.settings.library=true;S.settings.libTo='17:45';S.settings.wkLibFrom='11:00';S.settings.wkLibTo='16:00';migrate();
+}
+function boot2(){
+ migrate();
+ if(S.pet&&(S.pet.name==='Pip'||S.pet.name==='Kylie'))S.pet.name='Kylie';
+ var n=nowD();
+ settleDays(S,n);
+ markMissed(S,n);
+ if(!S.sessions.length)planAll(S,n);
+ if(!selDate||selDate<dstr(n))selDate=dstr(n);
+ persist();
+}
+function missedList(){return S.sessions.filter(function(x){return x.status==='missed'&&x.needsAck})}
+function toast(m){var t=$('toast');t.textContent=m;t.className='on';clearTimeout(toast.t);toast.t=setTimeout(function(){t.className=''},2600)}
+function burst(){
+ var fx=$('fx'),cols=['#ff7ab8','#ffc3e3','#ffd66b','#c9a6ff','#fff'],h='';
+ for(var i=0;i<22;i++){var a=Math.random()*Math.PI*2,r=120+Math.random()*180;
+  h+='<i style="background:'+cols[i%5]+';--x:'+Math.round(Math.cos(a)*r)+'px;--y:'+Math.round(Math.sin(a)*r-60)+'px;--r:'+Math.round(Math.random()*540)+'deg"></i>'}
+ fx.innerHTML=h;setTimeout(function(){fx.innerHTML=''},1400);
+}
+function modal(html,blocking){var m=$('modal');m.innerHTML='<div class="scrim"'+(blocking?'':' data-act="closeModal"')+'></div><div class="sheet" role="dialog" aria-modal="true">'+html+'</div>';m.className='on';modalBlocking=!!blocking}
+function closeModal(){var m=$('modal');m.className='';m.innerHTML='';modalBlocking=false}
+
+/* ---------- Kylie ---------- */
+function pipSVG(o){
+ if(S.pet&&S.pet.img){var mm=o.mood,st=mm==='sad'?'filter:saturate(.5)':mm==='sleep'?'opacity:.6;filter:grayscale(.6)':'';
+  return '<img class="pip '+(o.big?'big':'')+'" style="object-fit:contain;'+st+'" src="'+S.pet.img+'" alt="Kylie">'}
+  var m=o.mood||'happy',w=o.worn||[],hasS=w.indexOf('sunnies')>=0,L='#1c0f1c',eyes='',brows,mouth;
+ var D='<defs><linearGradient id="kyH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1a2e"/><stop offset="1" stop-color="#140a16"/></linearGradient>'+
+  '<radialGradient id="kyS" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#f3c9a8"/><stop offset="1" stop-color="#dfa77f"/></radialGradient>'+
+  '<linearGradient id="kyL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8558f"/><stop offset="1" stop-color="#b8285f"/></linearGradient>'+
+  '<radialGradient id="kyI" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#c98a4b"/><stop offset="1" stop-color="#5a3418"/></radialGradient>'+
+  '<linearGradient id="kyT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb6dc"/><stop offset="1" stop-color="#ff7ab8"/></linearGradient></defs>';
+ function eye(cx,f){ // f=1 left, -1 right
+  var x=function(d){return cx+d*f};
+  var shape='M'+x(-14)+' 100 Q'+x(-4)+' 86 '+x(12)+' 93 Q'+x(4)+' 106 '+x(-14)+' 100Z';
+  return '<path d="M'+x(-16)+' 96 Q'+x(-2)+' 78 '+x(16)+' 88 Q'+x(4)+' 88 '+x(-16)+' 96Z" fill="#e889c0" opacity=".75"/>'+
+   '<path d="'+shape+'" fill="#fff"/>'+
+   '<clipPath id="kc'+cx+'"><path d="'+shape+'"/></clipPath><g clip-path="url(#kc'+cx+')"><circle cx="'+x(0)+'" cy="96" r="7.800" fill="url(#kyI)"/><circle cx="'+x(0)+'" cy="96" r="3.600" fill="#140a0a"/><circle cx="'+x(2.600)+'" cy="93" r="2.600" fill="#fff"/><circle cx="'+x(-2.500)+'" cy="99" r="1.200" fill="#fff" opacity=".8"/></g>'+
+   '<path d="M'+x(-15)+' 100 Q'+x(-4)+' 85 '+x(12)+' 92 L'+x(20)+' 86 L'+x(14)+' 94" stroke="'+L+'" stroke-width="3.400" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+
+   '<path d="M'+x(4)+' 88q2-4 6-6M'+x(9)+' 90q3-3 7-4M'+x(13)+' 92q3-2 7-2" stroke="'+L+'" stroke-width="2" fill="none" stroke-linecap="round"/>'+
+   '<path d="M'+x(-12)+' 102 Q'+x(-2)+' 106 '+x(8)+' 101" stroke="'+L+'" stroke-width="1" fill="none" opacity=".5"/>'}
+ function closed(cx,f,happy){var x=function(d){return cx+d*f};
+  return '<path d="M'+x(-16)+' 96 Q'+x(-2)+' 82 '+x(16)+' 90 Q'+x(4)+' 92 '+x(-16)+' 96Z" fill="#e889c0" opacity=".7"/>'+
+   (happy?'<path d="M'+x(-13)+' 99 Q'+x(-1)+' 88 '+x(12)+' 97" stroke="'+L+'" stroke-width="3.200" fill="none" stroke-linecap="round"/>':
+   '<path d="M'+x(-13)+' 96 Q'+x(-1)+' 104 '+x(12)+' 97" stroke="'+L+'" stroke-width="3.200" fill="none" stroke-linecap="round"/>')+
+   '<path d="M'+x(-8)+' '+(happy?94:101)+'l-2 5M'+x(0)+' '+(happy?93:102)+'v5M'+x(7)+' '+(happy?94:101)+'l2 5" stroke="'+L+'" stroke-width="1.700" stroke-linecap="round"/>'}
+ if(m==='sleep')eyes=closed(80,-1,false)+closed(120,1,false);
+ else if(m==='proud')eyes=closed(80,-1,true)+closed(120,1,true);
+ else eyes=eye(80,-1)+eye(120,1);
+ eyes='<g transform="translate(100 97) scale(1.22) translate(-100 -97)">'+eyes+'</g>';
+ brows=m==='sad'?'<path d="M66 74q10-6 24 0M134 74q-10-6-24 0" transform="rotate(8 78 78)" stroke="#2b1a2e" stroke-width="2.600" fill="none" stroke-linecap="round"/>':
+  m==='focus'?'<path d="M62 72q12-5 26 1M138 72q-12-5-26 1" stroke="#2b1a2e" stroke-width="2.800" fill="none" stroke-linecap="round"/>':
+  '<path d="M62 72q12-10 26-3M138 72q-12-10-26-3" stroke="#2b1a2e" stroke-width="2.600" fill="none" stroke-linecap="round"/>';
+ var lip=m==='sad'?'<path d="M89 125q11-6 22 0q-11 5-22 0z" fill="url(#kyL)"/><path d="M90 125q10 7 20 0q-10 2-20 0z" fill="url(#kyL)"/>':
+  m==='proud'?'<path d="M86 120q14 4 28 0q-4 14-14 14q-10 0-14-14z" fill="url(#kyL)"/><path d="M89 121q11 3 22 0v3q-11 2-22 0z" fill="#fff"/>':
+  '<path d="M86 121q7-6 14-2q7-4 14 2q-14 3-28 0z" fill="url(#kyL)"/><path d="M86 121q14 3 28 0q-3 10-14 10q-11 0-14-10z" fill="url(#kyL)"/><path d="M86 121q14 3 28 0" stroke="#8e1e4a" stroke-width="1.200" fill="none"/>';
+ mouth=lip+(m==='sad'?'':'<ellipse cx="104" cy="126" rx="5" ry="1.800" fill="#fff" opacity=".75"/><ellipse cx="95" cy="118.500" rx="2.500" ry="1" fill="#fff" opacity=".6"/>');
+ var h='<svg class="pip '+(o.big?'big':'')+'" viewBox="0 0 200 200" role="img" aria-label="Kylie">'+D+'<ellipse cx="100" cy="196" rx="56" ry="4" fill="#a02a6a" opacity=".16"/>';
+ if(w.indexOf('puppy')>=0)h+='<g><ellipse cx="30" cy="180" rx="20" ry="14" fill="#f3d9b4"/><circle cx="28" cy="160" r="14" fill="#f3d9b4"/><ellipse cx="17" cy="158" rx="6" ry="11" transform="rotate(14 17 158)" fill="#c89a62"/><ellipse cx="40" cy="156" rx="5" ry="10" transform="rotate(-18 40 156)" fill="#c89a62"/><circle cx="24" cy="159" r="2" fill="#2b1a2e"/><circle cx="34" cy="159" r="2" fill="#2b1a2e"/><ellipse cx="29" cy="165" rx="3.500" ry="2.600" fill="#2b1a2e"/><rect x="20" y="171" width="18" height="4" rx="2" fill="#ff7ab8"/></g>';
+ // back hair
+ h+='<path d="M58 70Q60 30 100 28Q140 30 142 70Q150 120 156 196H44Q50 120 58 70Z" fill="url(#kyH)"/>';
+ // body: neck + off-shoulder crop top
+ h+='<path d="M92 128h16v26h-16z" fill="#dfa77f"/><path d="M60 196Q60 160 84 150Q100 156 116 150Q140 160 140 196Z" fill="url(#kyS)"/>'+
+  '<path d="M62 172Q100 160 138 172L140 196H60Z" fill="url(#kyT)"/><path d="M62 172Q100 160 138 172" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/><path d="M84 151q16 6 32 0" stroke="#c98a6b" stroke-width="1.200" fill="none" opacity=".6"/>';
+ // face
+ h+='<path d="M62 84Q60 112 80 130Q92 140 100 140Q108 140 120 130Q140 112 138 84Q136 50 100 48Q64 50 62 84Z" fill="url(#kyS)"/>'+
+  '<ellipse cx="70" cy="112" rx="10" ry="6" fill="#ff7aa8" opacity=".35"/><ellipse cx="130" cy="112" rx="10" ry="6" fill="#ff7aa8" opacity=".35"/>';
+ h+=(hasS?'':eyes)+brows+'<path d="M98 104q-2 7 1 9q3 1 5-1" stroke="#b97a58" stroke-width="1.600" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="106" rx="1.200" ry="4" fill="#fff" opacity=".4"/>'+mouth;
+ // front hair: centre part, sleek curtains over shoulders
+ h+='<path d="M100 46Q72 46 62 70Q56 96 58 130Q52 160 60 196H48Q40 150 44 110Q42 50 100 30Z" fill="url(#kyH)"/>'+
+  '<path d="M100 46Q128 46 138 70Q144 96 142 130Q148 160 140 196H152Q160 150 156 110Q158 50 100 30Z" fill="url(#kyH)"/>'+
+  '<path d="M100 32Q100 40 100 48" stroke="#4a3048" stroke-width="1.500"/>'+
+  '<path d="M84 36Q62 46 56 80" stroke="#6e4a6a" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/><path d="M116 36Q138 46 144 80" stroke="#6e4a6a" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/>'+
+  '<path d="M50 120Q48 150 54 186" stroke="#6e4a6a" stroke-width="2.500" fill="none" opacity=".45" stroke-linecap="round"/><path d="M150 120Q152 150 146 186" stroke="#6e4a6a" stroke-width="2.500" fill="none" opacity=".45" stroke-linecap="round"/>'+
+  '<circle cx="62" cy="114" r="2.600" fill="#ffd66b"/><circle cx="138" cy="114" r="2.600" fill="#ffd66b"/>';
+ if(hasS)h+='<path d="M80 108c-14-6-22-20-14-26 6-4 12 0 14 4 2-4 8-8 14-4 8 6 0 20-14 26z" fill="#ff4f9e" stroke="#b8285f" stroke-width="2.200"/><path d="M120 108c-14-6-22-20-14-26 6-4 12 0 14 4 2-4 8-8 14-4 8 6 0 20-14 26z" fill="#ff4f9e" stroke="#b8285f" stroke-width="2.200"/><path d="M93 90h14" stroke="#b8285f" stroke-width="2.600"/><ellipse cx="72" cy="88" rx="3" ry="2" fill="#fff" opacity=".7"/><ellipse cx="112" cy="88" rx="3" ry="2" fill="#fff" opacity=".7"/>'+brows;
+ if(w.indexOf('pearls')>=0){for(var k=0;k<11;k++){var ax=82+k*3.600,ay=148+Math.sin(k/10*Math.PI)*9;h+='<circle cx="'+ax.toFixed(1)+'" cy="'+ay.toFixed(1)+'" r="2.600" fill="#fff" stroke="#e8c7da" stroke-width=".8"/>'}}
+ if(w.indexOf('phones')>=0)h+='<path d="M56 96Q54 26 100 26Q146 26 144 96" stroke="#ff7ab8" stroke-width="6" fill="none"/><rect x="46" y="84" width="16" height="30" rx="8" fill="#ff4f9e"/><rect x="138" y="84" width="16" height="30" rx="8" fill="#ff4f9e"/>';
+ if(w.indexOf('bow')>=0)h+='<path d="M128 44l-20-8 3 20zM128 44l22-6-5 20z" fill="#ff7ab8" stroke="#e24d97" stroke-width="2" stroke-linejoin="round"/><circle cx="128" cy="44" r="5" fill="#e24d97"/>';
+ if(w.indexOf('tiara')>=0)h+='<path d="M72 46l8-18 12 10 8-18 8 18 12-10 8 18q-28-8-56 0z" fill="#ffd66b" stroke="#e0a526" stroke-width="2.500" stroke-linejoin="round"/><circle cx="100" cy="26" r="3" fill="#ff7ab8"/><circle cx="80" cy="32" r="2" fill="#fff"/><circle cx="120" cy="32" r="2" fill="#fff"/>';
+ if(w.indexOf('bag')>=0)h+='<g><path d="M152 156q-4-18 14-18q18 0 14 18" stroke="#c9843a" stroke-width="4" fill="none"/><rect x="142" y="154" width="48" height="34" rx="8" fill="#ffb86b"/><rect x="142" y="154" width="48" height="12" rx="6" fill="#ffa24d"/><rect x="161" y="164" width="10" height="8" rx="2" fill="#ffe08a" stroke="#c9843a" stroke-width="1.500"/></g>';
+ if(w.indexOf('heels')>=0)h+='<g><path d="M70 190l14-4 8 4v6h-22z" fill="#ff4f9e"/><rect x="90" y="190" width="3" height="8" fill="#b8285f"/><path d="M108 190l14-4 8 4v6h-22z" fill="#ff4f9e"/><rect x="128" y="190" width="3" height="8" fill="#b8285f"/></g>';
+ return h+'</svg>';
+}
+function moodNow(){
+ var n=nowD(),today=dstr(n);
+ if(S.pet.hearts<=0)return 'sleep';
+ if(missedList().length)return 'sad';
+ if(S.sessions.some(function(x){return x.status==='running'}))return 'focus';
+ var ss=S.sessions.filter(function(x){return x.date===today});
+ if(ss.length&&ss.every(function(x){return x.status==='done'||x.status==='passed'}))return 'proud';
+ return 'happy';
+}
+function pipSays(){
+ var n=nowD(),today=dstr(n),nm=nowM();
+ if(S.pet.hearts<=0)return 'I am so tired. Finish two sessions in a row and I will perk back up.';
+ if(missedList().length)return 'We missed one. Fix it first, then we carry on together.';
+ var run=S.sessions.filter(function(x){return x.status==='running'})[0];
+ if(run)return 'Focus mode is on. I am right here with you.';
+ var td=S.sessions.filter(function(x){return x.date===today});
+ var open=td.filter(function(x){return x.status==='todo'}).sort(function(a,b){return a.s-b.s});
+ if(td.length&&!open.length)return 'Perfect day, babe. Go eat something yummy and rest.';
+ if(open.length){var x=open[0],t=taskOf(x.taskId),d=x.s-nm;
+  if(d<=0)return 'It is time. Lock in for '+SUBJ[x.subj].name+' now, I will keep your seat warm.';
+  if(d<=45)return 'Next up in '+d+' min: '+SUBJ[x.subj].name+'. Water, snack, then we start.';
+  return fmtDur(sumBy(open,function(q){return q.e-q.s}))+' of study left today. Small steps, I am cheering.'}
+ return 'No study planned today. Rest, or add a quest and see what happens.';
+}
+function nextRewardLine(li){
+ var nx=SHOP.filter(function(q){return S.pet.owned.indexOf(q.id)<0}).sort(function(a,b){return a.cost-b.cost})[0];
+ if(!nx)return '<div class="nextrw">You own everything. Queen behaviour.</div>';
+ var need=Math.max(0,nx.cost-S.pet.coins);
+ return '<div class="nextrw">Next reward: '+esc(nx.name)+(need?' ('+need+' more coins)':' (you can buy it now!)')+(li.l.level<nx.min?', unlocks at level '+nx.min:'')+'</div>'}
+function lvlInfo(){var l=levelOf(S.pet.xp);return {l:l,title:TITLES[Math.min(l.level-1,TITLES.length-1)]}}
+
+/* ---------- views ---------- */
+function tabsHTML(){
+ var t=[['today','sun','Today'],['plan','cal','Plan'],['topics','book','Topics'],['pip','heart','Kylie'],['setup','sliders','Setup']];
+ return t.map(function(x){return '<button data-act="tab" data-v="'+x[0]+'" class="'+(view===x[0]?'on':'')+'" aria-label="'+x[2]+'">'+ic(x[1])+x[2]+'</button>'}).join('');
+}
+function ringSVG(p,col,txt){
+ var r=32,c=2*Math.PI*r,v=Math.max(0,Math.min(1,p));
+ return '<div class="ring"><svg viewBox="0 0 78 78"><circle cx="39" cy="39" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="39" cy="39" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(c*v).toFixed(1)+' '+c.toFixed(1)+'"/></svg><b>'+txt+'</b></div>';
+}
+function lifeStats(date){
+ var dm=dayModel(S,date),b={t:0,d:0},h={t:0,d:0};
+ dm.blocks.forEach(function(x){if(x.type!=='life')return;var tg=x.cat==='body'?b:h;tg.t++;if(S.lifeDone[date+'|'+x.key])tg.d++});
+ return {body:b,home:h};
+}
+function viewToday(){
+ var n=nowD(),today=dstr(n),nm=nowM(),li=lvlInfo(),sm=summary(S,today);
+ var ls=lifeStats(today);
+ var sp=sm.n?sm.done/sm.n:0;
+ var h='<section class="hero"><div class="stats"><span class="chip" style="color:var(--warn)">'+ic('flame')+'<span style="color:var(--ink)">'+S.pet.streak+' day streak</span></span>'+
+  '<span class="chip" style="color:var(--bad)">'+ic('heart')+'<span style="color:var(--ink)">'+S.pet.hearts+'/5</span></span>'+
+  '<span class="chip" style="color:var(--life)">'+ic('coin')+'<span style="color:var(--ink)">'+S.pet.coins+'</span></span></div>'+
+  '<div class="stage">'+pipSVG({mood:moodNow(),worn:S.pet.worn})+'<div class="bubble">'+esc(pipSays())+'</div></div><div class="quote">'+esc(kyQuote())+'</div>'+'<span class="spark" style="left:18px;top:62px">\u2726</span><span class="spark" style="right:22px;top:48px;animation-delay:.8s">\u2727</span><span class="spark" style="right:40px;top:120px;animation-delay:1.5s">\u2726</span>'+
+  '<div style="height:34px"></div><div class="lvl"><span class="disp">Lv '+li.l.level+' '+li.title+'</span><div class="xp" title="'+li.l.cur+' of '+li.l.need+' XP"><i style="width:'+Math.round(li.l.cur/li.l.need*100)+'%"></i></div></div></section>';
+ h+='<section class="card"><div class="big-left"><span class="disp">'+fmtDur(sm.left)+'</span><span class="muted">of study left today</span></div>'+
+  '<div class="small muted" style="margin:2px 0 12px">'+(sm.free>0?fmtDur(sm.free)+' still free after your plan. ':'No free time left today. ')+(S.overflow>0?'<b style="color:var(--accent)">'+fmtDur(S.overflow)+' moves into the last days before the exams.</b>':'Everything fits before 12 Jan.')+'</div>'+
+  '<div class="rings"><div>'+ringSVG(sp,'var(--ok)',sm.n?sm.done+'/'+sm.n:'-')+'<div class="small"><b>Study</b></div></div>'+
+  '<div>'+ringSVG(ls.body.t?ls.body.d/ls.body.t:0,'var(--social)',ls.body.t?ls.body.d+'/'+ls.body.t:'-')+'<div class="small"><b>Body</b></div></div>'+
+  '<div>'+ringSVG(ls.home.t?ls.home.d/ls.home.t:0,'var(--life)',ls.home.t?ls.home.d+'/'+ls.home.t:'-')+'<div class="small"><b>Home</b></div></div>'+(S.sessions.some(function(x){return x.date===today&&x.status==='todo'&&x.s>=nm})?'<div style="margin-top:12px;text-align:center"><button class="btn sm ghost" data-act="doneToday">I\u2019m done for today, move the rest</button></div>':'')+((S.once&&S.once[today]&&S.once[today].late)?'':'<div style="margin-top:8px;text-align:center"><button class="btn sm ghost" data-act="lateNight">Make today a late library night</button></div>')+'</section>';
+ h+='<div class="strip" role="tablist" aria-label="Pick a day">'+dayList(today,ENDD).map(function(d){
+  var s=summary(S,d),cl=!s.n?'':(s.done===s.n?'full':(S.sessions.some(function(x){return x.date===d&&x.status==='missed'})?'bad':(s.done?'part':'')));
+  return '<button class="day '+(d===selDate?'sel':'')+'" role="tab" aria-selected="'+(d===selDate)+'" data-act="sel" data-d="'+d+'"><small>'+wd(d)+'</small><span class="n">'+pd(d).getDate()+'</span><i class="'+cl+'"></i></button>'}).join('')+'</div>';
+ h+=dayHTML(selDate,today,nm);
+ return h;
+}
+function dayHTML(date,today,nm){
+ var sm=summary(S,date),dm=sm.dm,h='';
+ h+='<div class="row wrap" style="margin:4px 2px 10px"><h2 class="grow">'+(date===today?'Today':fmtDay(date))+'</h2><span class="small muted">'+fmtDur(sm.left)+' study left, '+fmtDur(sm.free)+' free</span></div>';
+ if(dm.away)h+='<div class="banner away">'+ic('train')+' '+esc(dm.away.title||'Away in Munich')+'. Classes, gym and chores are off. Study cap '+fmtDur(dm.cap)+'.</div>';
+ var items=dm.blocks.map(function(b){return b});
+ S.sessions.filter(function(x){return x.date===date}).forEach(function(x){items.push({type:'study',s:x.s,e:x.e,x:x})});
+ items.sort(function(a,b){return a.s-b.s||a.e-b.e});
+ var out=[],cur=dm.win[0];
+ items.forEach(function(it){
+  if(it.type!=='life'||it.key!=='wind'){if(it.s-cur>=25&&it.s<=dm.win[1])out.push({type:'free',s:cur,e:it.s});cur=Math.max(cur,it.e)}
+  out.push(it)});
+ if(dm.win[1]-cur>=25&&dm.cap>0)out.splice(out.length-(out.length&&out[out.length-1].key==='wind'?1:0),0,{type:'free',s:cur,e:dm.win[1]});
+ if(!out.length)h+='<div class="card muted">Nothing planned. Add an event in Plan if something comes up.</div>';
+ h+='<div class="tl">'+out.map(function(it){return itemHTML(it,date,today,nm)}).join('')+'</div>';
+ return h;
+}
+function itemHTML(it,date,today,nm){
+ var tm='<div class="t">'+toT(it.s)+'</div>',cls=it.type,c='var(--line)',body='';
+ if(it.type==='free')return '<div class="it free">'+tm+'<div class="b small">Free for '+fmtDur(it.e-it.s)+'. Rest, snack, stretch.</div></div>';
+ if(it.type==='walk')return '<div class="it walk">'+tm+'<div class="b small">'+ic('walk')+' '+esc(it.title)+', '+fmtDur(it.e-it.s)+'</div></div>';
+ if(it.type==='class'){c=SUBJ[it.subj]?SUBJ[it.subj].col:'var(--cls)';
+  body='<div class="h">'+ic('school')+'<span class="grow">'+esc(it.title)+'</span><span class="tiny muted">'+toT(it.s)+' to '+toT(it.e)+'</span></div><div class="note">Room '+esc(it.sub)+'</div>'+
+  '<div class="acts"><button class="btn sm ghost" data-act="skipClass" data-cid="'+it.cid+'" data-d="'+date+'">No class this day</button></div>'}
+ if(it.type==='event'){c=it.kind==='social'?'var(--social)':'var(--away)';
+  body='<div class="h">'+ic('users')+'<span class="grow">'+esc(it.title)+'</span><button class="btn sm ghost" data-act="delEvent" data-id="'+it.id+'" aria-label="Delete event">'+ic('x')+'</button></div><div class="note">'+(it.allDay?'All day':toT(it.core[0])+' to '+toT(it.core[1])+(it.travel?', plus '+it.travel+' min travel each way':''))+'</div>'}
+ if(it.type==='life'){c='var(--life)';var done=!!S.lifeDone[date+'|'+it.key];if(done)cls+=' done';
+  body='<div class="h">'+ic(it.icon)+'<span class="grow">'+esc(it.title)+'</span><span class="tiny muted">'+fmtDur(it.e-it.s)+'</span>'+
+  '<button class="btn sm '+(done?'':'primary')+'" data-act="life" data-d="'+date+'" data-k="'+it.key+'" aria-pressed="'+done+'">'+(done?ic('check')+' Done':'Done?')+'</button></div>'+(it.sub?'<div class="note">'+esc(it.sub)+'</div>':'')}
+ if(it.type==='study'){
+  var x=it.x,t=taskOf(x.taskId)||{topic:'Study',kind:'ex',note:''};c=SUBJ[x.subj].col;
+  var isNow=date===today&&x.s<=nm&&nm<x.e,late=date===today&&x.s<=nm;
+  if(x.status==='done')cls+=' done';if(isNow&&x.status==='todo')cls+=' now';
+  var tag='';
+  if(x.status==='done')tag='<span class="tag ok">Done '+(x.credit<(x.e-x.s)?fmtDur(x.credit)+' credited':'')+'</span>';
+  else if(x.status==='running')tag='<span class="tag now">In focus</span>';
+  else if(x.status==='missed')tag='<span class="tag bad">Missed</span>';
+  else if(x.status==='passed')tag='<span class="tag">Grace pass</span>';
+  else if(isNow)tag='<span class="tag now">Lock in now</span>';
+  else if(date===today)tag='<span class="tag">in '+fmtDur(Math.max(0,x.s-nm))+'</span>';
+  var acts='';
+  if(x.status==='todo'){
+   acts='<button class="btn sm primary" data-act="start" data-id="'+x.id+'" '+(date===today?'':'disabled')+'>'+ic(date===today?'play':'lock')+' '+(isNow?'Lock in':'Start')+'</button>'+
+    (isNow?'<button class="btn sm ghost" data-act="cant" data-id="'+x.id+'">I can\u2019t make it</button>':'<button class="btn sm ghost" data-act="resched" data-id="'+x.id+'">Reschedule</button>');
+   if(late&&!isNow)acts='';
+  }
+  if(x.status==='running')acts='<button class="btn sm primary" data-act="resume" data-id="'+x.id+'">'+ic('play')+' Back to focus</button>';
+  body='<div class="h"><span class="grow">'+esc(SUBJ[x.subj].name)+' <span class="tag">'+(KIND[t.kind]||'')+'</span></span><span class="tiny muted">'+fmtDur(x.e-x.s)+'</span></div>'+
+   '<div style="font-weight:700">'+esc(t.topic)+'</div>'+(x.uni?'<div class="note">'+ic('school')+' Fits the gap at uni, no walk needed.</div>':'')+
+   (x.status==='todo'||x.status==='running'?'<div class="note">'+esc(t.note)+'</div>'+(t.why?'<div class="why">'+esc(t.why)+'</div>':'')+(t.link?'<div class="why"><a href="'+t.link+'" target="_blank" rel="noopener" style="color:inherit">Open the lecture notes for this topic</a></div>':''):'')+(tag?'<div style="margin-top:6px">'+tag+'</div>':'')+(acts?'<div class="acts">'+acts+'</div>':'');
+ }
+ return '<div class="it '+cls+'" style="--c:'+c+'">'+tm+'<div class="b">'+body+'</div></div>';
+}
+
+function checkpointCard(){
+ var B=[['15 Dec','2026-12-15'],['22 Dec','2026-12-22'],['5 Jan','2027-01-05'],['12 Jan','2027-01-12']],today=dstr(nowD());
+ var SJ=[['em','Eng Mechanics'],['aut','Automation Tech'],['maths','Maths'],['cost','Cost Accounting'],['sw','Software Dev']];
+ var h='<section class="card"><h3>Checkpoints from your study guide</h3><div class="small muted" style="margin:2px 0 10px">Tasks due by each date, done out of planned. Green means all done, pink means a date has passed with tasks left.</div>';
+ h+='<div class="small muted row" style="gap:6px;margin-bottom:6px"><span class="grow"></span>'+B.map(function(b){return '<span style="width:58px;text-align:center">'+b[0]+'</span>'}).join('')+'</div>';
+ SJ.forEach(function(sj){
+  h+='<div class="row" style="gap:6px;margin:6px 0"><b class="grow small">'+sj[1]+'</b>';
+  B.forEach(function(b){
+   var ts=S.tasks.filter(function(t){return t.subj===sj[0]&&t.due&&t.due<=b[1]}),d=ts.filter(function(t){return t.done>=t.mins}).length,tot=ts.length;
+   var all=tot>0&&d===tot,late=!all&&today>b[1]&&tot>0;
+   h+='<span class="small" style="width:58px;text-align:center;border-radius:10px;padding:3px 0;background:'+(all?'var(--ok)':late?'var(--accent)':'var(--line)')+';color:'+(all||late?'#fff':'inherit')+'">'+d+'/'+tot+'</span>'});
+  h+='</div>'});
+ return h+'</section>';
+}
+function viewPlan(){
+ var today=dstr(nowD()),all=sumBy(S.tasks,function(t){return Math.max(0,t.mins-t.done)});
+ var planned=sumBy(S.sessions.filter(function(x){return x.status==='todo'||x.status==='running'}),function(x){return x.e-x.s});
+ var h='<div class="row" style="margin:16px 2px 10px"><h2 class="grow">Plan to 12 Jan</h2><button class="btn primary sm" data-act="addEvent">'+ic('plus')+' Add event</button></div>';
+ h+='<section class="card"><div class="grid2"><div><div class="disp" style="font-size:26px">'+fmtDur(all)+'</div><div class="small muted">study still to do</div></div><div><div class="disp" style="font-size:26px;color:'+(S.overflow>0?'var(--accent)':'var(--ok)')+'">'+(S.overflow>0?fmtDur(S.overflow):'Fits')+'</div><div class="small muted">'+(S.overflow>0?'left after 12 Jan':'planned: '+fmtDur(planned))+'</div></div></div>';
+ if(S.overflow>0){var dl=dayList(today,ENDD).length;h+='<div class="note" style="margin-top:8px">Anything that does not fit before 12 Jan moves into the last days before the exams, so nothing is cut. Events you add shrink the free time, so Kylie re-plans around them.</div>'}
+ h+='</section>'+checkpointCard()+'<section class="card"><div class="legend" style="margin-bottom:8px"><span><i style="background:var(--cls)"></i>Classes</span><span><i style="background:var(--walk)"></i>Walking</span><span><i style="background:var(--life)"></i>Life</span><span><i style="background:var(--social)"></i>Social</span><span><i style="background:var(--ok)"></i>Study</span><span><i style="background:var(--line)"></i>Free</span></div>';
+ dayList(today,ENDD).forEach(function(d){
+  var s=summary(S,d),w=s.win||1,p=function(v){return (v/Math.max(w,1)*100).toFixed(1)+'%'};
+  h+='<button class="prow" data-act="goDay" data-d="'+d+'"><div class="row"><b class="grow">'+fmtDay(d)+(s.dm.away?' <span class="tag">Munich</span>':'')+'</b><span class="small muted">study '+fmtDur(s.study)+', free '+fmtDur(s.free)+'</span></div>'+
+   '<div class="bar" style="margin-top:6px"><i style="width:'+p(s.cls)+';background:var(--cls)"></i><i style="width:'+p(s.walk)+';background:var(--walk)"></i><i style="width:'+p(s.life)+';background:var(--life)"></i><i style="width:'+p(s.soc)+';background:var(--social)"></i><i style="width:'+p(s.study)+';background:var(--ok)"></i></div></button>'});
+ h+='</section>';
+ var evs=S.events.slice().sort(function(a,b){return a.date<b.date?-1:1});
+ h+='<h3 style="margin:16px 2px 8px">Your events</h3>';
+ if(!evs.length)h+='<div class="card muted">Nothing yet. Add trips to Munich, friend meetups or anything else that takes your time.</div>';
+ evs.forEach(function(ev){h+='<div class="card row"><span style="color:'+(ev.kind==='away'?'var(--away)':'var(--social)')+'">'+ic(ev.kind==='away'?'train':'users')+'</span><div class="grow"><b>'+esc(ev.title)+'</b><div class="small muted">'+fmtDay(ev.date)+(ev.endDate&&ev.endDate!==ev.date?' to '+fmtDay(ev.endDate):'')+(ev.allDay||ev.kind==='away'?'':', '+ev.start+' to '+ev.end)+'</div></div><button class="btn sm ghost" data-act="delEvent" data-id="'+ev.id+'" aria-label="Delete">'+ic('x')+'</button></div>'});
+ return h;
+}
+
+function viewTopics(){
+ var h='<div class="row" style="margin:16px 2px 10px"><h2 class="grow">Topics</h2><button class="btn sm primary" data-act="addTask">'+ic('plus')+' Add task</button></div><p class="muted small" style="margin:0 2px 10px">Theory and exercises are separate sessions. Give exercises more time with the plus button and Kylie re-plans.</p>';
+ Object.keys(SUBJ).forEach(function(sj){
+  var ts=S.tasks.filter(function(t){return t.subj===sj});if(!ts.length)return;
+  var tot=sumBy(ts,function(t){return t.mins}),dn=sumBy(ts,function(t){return Math.min(t.done,t.mins)}),pc=Math.round(dn/tot*100);
+  h+='<details class="sj" style="--c:'+SUBJ[sj].col+'"'+(SUBJ[sj].p===1?' open':'')+'><summary><div class="row"><b class="grow disp" style="font-size:17px">'+SUBJ[sj].name+(SUBJ[sj].p===1?' <span class="tag now">Priority 1</span>':'')+'</b><span class="small muted">'+pc+'% of '+fmtDur(tot)+'</span></div><div class="prog" style="margin-top:8px"><i style="width:'+pc+'%"></i></div></summary>';
+  ts.forEach(function(t){
+   var ok=t.done>=t.mins;
+   h+='<div class="trow"><div class="grow"><div style="font-weight:700'+(ok?';text-decoration:line-through;opacity:.6':'')+'">'+esc(t.topic)+'</div><div class="tiny muted">'+(KIND[t.kind]||'')+', '+fmtDur(Math.min(t.done,t.mins))+' of '+fmtDur(t.mins)+'</div></div>'+
+   '<button class="btn sm ghost" data-act="taskMin" data-id="'+t.id+'" data-d="-15" aria-label="15 minutes less">'+ic('minus')+'</button><button class="btn sm ghost" data-act="taskMin" data-id="'+t.id+'" data-d="15" aria-label="15 minutes more">'+ic('plus')+'</button></div>'});
+  h+='</details>'});
+ return h;
+}
+
+function viewPip(){
+ var li=lvlInfo(),wk=weekKey(dstr(nowD())),used=S.passes[wk]||0;
+ var h='<section class="hero" style="margin-top:16px"><div style="text-align:center">'+pipSVG({mood:moodNow(),worn:S.pet.worn,big:true})+'</div><div style="height:30px"></div><div class="lvl"><span class="disp">Lv '+li.l.level+' '+li.title+'</span><div class="xp"><i style="width:'+Math.round(li.l.cur/li.l.need*100)+'%"></i></div></div></section>';
+ h+='<section class="card"><div class="grid2"><div><b class="disp" style="font-size:22px">'+S.pet.streak+'</b><div class="small muted">day streak, best '+S.pet.best+'</div></div><div><b class="disp" style="font-size:22px">'+S.pet.coins+'</b><div class="small muted">coins</div></div></div>'+
+  '<div class="note" style="margin-top:8px">Hearts: '+S.pet.hearts+' of 5. Grace passes left this week: '+Math.max(0,2-used)+'.</div></section>';
+ h+='<h3 style="margin:16px 2px 8px">Your deal with Kylie</h3><section class="card">'+
+  '<label for="stake">If I skip a session, I will</label><input id="stake" data-s="stake" value="'+esc(S.stake)+'" placeholder="e.g. send my buddy 10 EUR, no gym snacks, cancel Saturday plans">'+
+  '<label for="buddy">Accountability buddy</label><input id="buddy" data-s="buddy" value="'+esc(S.buddy)+'" placeholder="Name of someone who will ask how it went">'+
+  '<div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn primary sm" data-act="buddyMsg">'+ic('users')+' Message for my buddy</button><button class="btn sm" data-act="ics">'+ic('cal')+' Phone reminders (.ics)</button></div>'+
+  '<div class="note">The calendar file adds an alert 10 minutes before and at the start of every study block. Your phone nags you even when this page is closed.</div></section>';
+ h+='<h3 style="margin:16px 2px 8px">Rewards you chose</h3><section class="card">';
+ S.rewards.forEach(function(r){
+  var cl=S.claimed.filter(function(c){return c.id===r.id}).length;
+  h+='<div class="trow" style="border-top:0"><span style="color:var(--life)">'+ic('gift')+'</span><div class="grow"><b>'+esc(r.label)+'</b><div class="tiny muted">'+r.cost+' coins'+(cl?', claimed '+cl+'x':'')+'</div></div>'+
+   '<button class="btn sm '+(S.pet.coins>=r.cost?'primary':'')+'" data-act="claim" data-id="'+r.id+'" '+(S.pet.coins>=r.cost?'':'disabled')+'>Claim</button><button class="btn sm ghost" data-act="delReward" data-id="'+r.id+'" aria-label="Remove">'+ic('x')+'</button></div>'});
+ h+='<div class="grid2" style="margin-top:10px"><div><label for="rw-l">New reward</label><input id="rw-l" placeholder="Something you really want"></div><div><label for="rw-c">Coins</label><input id="rw-c" type="number" min="10" value="100"></div></div><button class="btn sm" style="margin-top:10px" data-act="addReward">'+ic('plus')+' Add reward</button></section>';
+ h+='<h3 style="margin:16px 2px 8px">Kylie\u2019s closet and rewards</h3><section class="card"><div class="shop">'+SHOP.map(function(it){
+  var own=S.pet.owned.indexOf(it.id)>=0,on=S.pet.worn.indexOf(it.id)>=0,lock=li.l.level<it.min;
+  return '<button class="shopi '+(on?'on':'')+'" data-act="'+(own?'wear':'buy')+'" data-id="'+it.id+'" '+(lock||S.pet.hearts<=0?'disabled':'')+'>'+esc(it.name)+'<div class="tiny muted">'+(own?(on?'Wearing':'Owned'):(lock?'Level '+it.min:it.cost+' coins'))+'</div></button>'}).join('')+'</div>'+nextRewardLine(li)+'<div style="margin-top:12px;text-align:center"><label class="btn sm" style="display:inline-flex;margin:0">Use my own picture<input type="file" accept="image/*" id="kyimg" style="display:none"></label>'+(S.pet.img?' <button class="btn sm ghost" data-act="kyimgOff">Back to cartoon Kylie</button>':'')+'<div class="tiny muted" style="margin-top:6px">Stays on this device only. A PNG with a transparent background looks best.</div></div></section>';
+ return h;
+}
+
+function dayChips(key){
+ return ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function(n,i){var d=(i+1)%7;var on=S.settings[key].indexOf(d)>=0;return '<button class="dotb '+(on?'on':'')+'" data-act="dayTog" data-k="'+key+'" data-d="'+d+'" aria-pressed="'+on+'">'+n+'</button>'}).join('');
+}
+function viewSetup(){
+ var s=S.settings;
+ var h='<h2 style="margin:16px 2px 10px">Setup</h2><section class="card"><h3>Your day</h3><div class="grid2"><div><label for="s-ds">Study can start</label><input id="s-ds" type="time" data-s="dayStart" value="'+s.dayStart+'"></div><div><label for="s-de">Study ends</label><input id="s-de" type="time" data-s="dayEnd" value="'+s.dayEnd+'"></div>'+
+  '<div><label for="s-ms">Max study per day (min)</label><input id="s-ms" type="number" step="15" min="60" max="600" data-s="maxStudy" data-n="1" value="'+s.maxStudy+'"></div><div><label for="s-le">Last lecture day</label><input id="s-le" type="date" data-s="lectureEnd" value="'+s.lectureEnd+'"></div>'+
+  '<div><label for="s-wm">Walk home to uni (min)</label><input id="s-wm" type="number" min="0" data-s="walkMin" data-n="1" value="'+s.walkMin+'"></div><div><label for="s-bm">Bus to gym (min)</label><input id="s-bm" type="number" min="0" data-s="busMin" data-n="1" value="'+s.busMin+'"></div>'+
+  '<div><label for="s-gm">Gym time (min)</label><input id="s-gm" type="number" min="15" data-s="gymMin" data-n="1" value="'+s.gymMin+'"></div><div><label for="s-di">Dinner at</label><input id="s-di" type="time" data-s="dinnerAt" value="'+s.dinnerAt+'"></div></div></section>'+
+  '<section class="card"><h3>Life quests</h3><label>Gym days</label><div class="dots">'+dayChips('gymDays')+'</div><label>Groceries</label><div class="dots">'+dayChips('groceryDays')+'</div><label>Cleaning</label><div class="dots">'+dayChips('cleanDays')+'</div></section>';
+ h+='<section class="card"><div class="row"><h3 class="grow">Timetable</h3><button class="btn sm primary" data-act="addClass">'+ic('plus')+' Add</button></div><div class="small muted" style="margin-bottom:6px">Repeats weekly until your last lecture day. MDES2 is guessed as Maths, change it if needed.</div>';
+ S.classes.slice().sort(function(a,b){return ((a.dow+6)%7)-((b.dow+6)%7)||toM(a.start)-toM(b.start)}).forEach(function(c){
+  h+='<div class="trow"><span style="color:'+SUBJ[c.subj].col+'">'+ic('school')+'</span><div class="grow"><b>'+esc(c.title)+'</b><div class="tiny muted">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][c.dow]+' '+c.start+' to '+c.end+', '+esc(c.room)+'</div></div><button class="btn sm ghost" data-act="delClass" data-id="'+c.id+'" aria-label="Remove class">'+ic('x')+'</button></div>'});
+ h+='</section><section class="card"><h3>Data</h3><div class="small muted" style="margin:4px 0 10px">'+(syncState==='cloud'?'Saved to your Claude account and this device.':'Saved on this device. It will sync to your Claude account when it can.')+' App version '+S.v+'.</div>'+
+  '<div class="row wrap"><button class="btn sm" data-act="replan">Re-plan my days</button><button class="btn sm ghost" data-act="reset">Start over</button></div></section>';
+ return h;
+}
+
+function render(){
+ var f={today:viewToday,plan:viewPlan,topics:viewTopics,pip:viewPip,setup:viewSetup}[view];
+ $('app').innerHTML=f();$('tabs').innerHTML=tabsHTML();
+}
+
+/* ---------- focus timer ---------- */
+function sessionOf(id){return S.sessions.filter(function(x){return x.id===id})[0]}
+function elapsedMin(x){return Math.max(0,(Date.now()-x.startedAt)/60000)}
+function openFocus(id){
+ var x=sessionOf(id),t=taskOf(x.taskId)||{topic:'Study',note:''},dur=x.e-x.s;
+ var f=$('focus');
+ f.innerHTML='<div class="inner"><div class="small muted" style="margin-top:8px">'+esc(SUBJ[x.subj].name)+', '+fmtDur(dur)+'</div><h2 style="margin:4px 0 6px">'+esc(t.topic)+'</h2><div style="text-align:center">'+pipSVG({mood:'focus',worn:S.pet.worn,big:true})+'</div><div class="focus-quote"><span class="quote">'+esc(kyQuote())+'</span></div>'+
+  '<div class="clock" id="clock">--:--</div><div class="prog" style="margin:12px 0"><i id="fbar" style="width:0"></i></div><div class="card" style="text-align:left">'+esc(t.note||'Work through the task. Phone away.')+'</div>'+(t.why?'<div class="why" style="margin-top:10px">Why it matters: '+esc(t.why)+'</div>':'')+(t.link?'<div class="why" style="margin-top:10px"><a href="'+t.link+'" target="_blank" rel="noopener" style="color:inherit">Open the lecture notes for this topic</a></div>':'')+
+  '<button class="btn primary" data-act="finish" data-id="'+id+'" style="width:100%">Finish and check in</button><div class="note">Finish early and you only get credit for the real minutes. The rest goes back on your plan.</div></div>';
+ f.className='on';clearInterval(focusT);
+ function tick(){var left=dur*60-Math.floor((Date.now()-x.startedAt)/1000);
+  if(left<=0){clearInterval(focusT);$('clock').textContent='00:00';$('fbar').style.width='100%';openCheckin(id);return}
+  $('clock').textContent=pad(Math.floor(left/60))+':'+pad(left%60);$('fbar').style.width=Math.min(100,(1-left/(dur*60))*100)+'%'}
+ tick();focusT=setInterval(tick,1000);
+}
+function closeFocus(){clearInterval(focusT);var f=$('focus');f.className='';f.innerHTML=''}
+function openCheckin(id){
+ var x=sessionOf(id),t=taskOf(x.taskId)||{kind:'ex',topic:''},el=Math.min(x.e-x.s,Math.round(elapsedMin(x)));confSel=0;
+ closeFocus();
+ modal('<h2>How did it go?</h2><p class="muted" style="margin:4px 0 0">You focused for '+fmtDur(el)+' of '+fmtDur(x.e-x.s)+'.</p>'+
+  '<label for="ci-n">'+(t.kind==='theory'?'Concepts I can now explain':'Exercises or questions finished')+'</label><input id="ci-n" type="number" min="0" value="0">'+
+  '<label>How confident do you feel? (1 shaky, 5 exam ready)</label><div class="dots" id="conf">'+[1,2,3,4,5].map(function(v){return '<button class="dotb" data-act="conf" data-v="'+v+'">'+v+'</button>'}).join('')+'</div>'+
+  '<label for="ci-note">One thing that tripped me up (optional)</label><input id="ci-note" placeholder="Where did you lose time?">'+
+  '<button class="btn primary" style="width:100%;margin-top:16px" data-act="submitCheckin" data-id="'+id+'">Collect rewards</button>',true);
+}
+function submitCheckin(id){
+ if(!confSel){toast('Pick how confident you feel first');return}
+ var x=sessionOf(id),el=Math.max(1,Math.min(x.e-x.s,Math.round(elapsedMin(x))));
+ x.status='done';x.credit=el;x.conf=confSel;x.note=($('ci-note').value||'').slice(0,200);x.count=Number($('ci-n').value)||0;
+ var r=awardSession(S,x,el,confSel),b=perfectBonus(S,x.date);
+ closeModal();replan();burst();
+ toast('+'+r.xp+' XP and +'+r.coins+' coins'+(b?'. Perfect day! +'+b.xp+' XP, +'+b.coins+' coins':''));
+ render();
+}
+
+/* ---------- missed sessions ---------- */
+function maybeMissedModal(){
+ var ml=missedList();if(!ml.length||modalBlocking)return;
+ var wk=weekKey(dstr(nowD())),left=Math.max(0,2-(S.passes[wk]||0));
+ modal('<h2>We missed '+(ml.length>1?ml.length+' sessions':'a session')+'</h2><p class="muted" style="margin:4px 0 10px">Be honest, Kylie is not mad. Choose for each one. The time goes back on your plan either way.'+(S.stake?' Your deal: <b>'+esc(S.stake)+'</b>.':'')+'</p>'+
+  ml.map(function(x){var t=taskOf(x.taskId)||{topic:''};return '<div class="card" style="--c:'+SUBJ[x.subj].col+'"><b>'+esc(SUBJ[x.subj].name)+'</b>, '+fmtDay(x.date)+' '+toT(x.s)+'<div class="small muted">'+esc(t.topic)+'</div>'+
+   '<div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm" data-act="usePass" data-id="'+x.id+'" '+(left?'':'disabled')+'>Use a grace pass ('+left+' left this week)</button><button class="btn sm primary" data-act="ownIt" data-id="'+x.id+'">Own it, lose 1 heart</button></div></div>'}).join(''),true);
+}
+function afterMissedChoice(){
+ if(!missedList().length){closeModal();replan();render()}else maybeMissedModal();
+}
+
+/* ---------- forms ---------- */
+function openEventForm(){
+ var d=selDate||dstr(nowD());
+ modal('<h2>Add an event</h2><label for="ev-k">What is it?</label><select id="ev-k"><option value="away">Going back to Munich</option><option value="social">Friends or social</option><option value="other">Something else</option></select>'+
+  '<label for="ev-t">Name</label><input id="ev-t" value="Back in Munich">'+
+  '<div class="grid2"><div><label for="ev-d">From date</label><input id="ev-d" type="date" value="'+d+'"></div><div><label for="ev-e">To date (Munich trips)</label><input id="ev-e" type="date" value="'+d+'"></div></div>'+
+  '<div id="ev-away"><label for="ev-sm">Study minutes I can still do per day away</label><input id="ev-sm" type="number" step="15" min="0" value="120"></div>'+
+  '<div id="ev-timed" style="display:none"><div class="grid2"><div><label for="ev-s">Starts</label><input id="ev-s" type="time" value="19:00"></div><div><label for="ev-f">Ends</label><input id="ev-f" type="time" value="22:00"></div></div>'+
+  '<label for="ev-tr">Travel each way (min)</label><input id="ev-tr" type="number" min="0" value="15"><label><input id="ev-ad" type="checkbox" style="margin-right:8px">All day, no study</label></div>'+
+  '<div class="row" style="margin-top:16px"><button class="btn ghost grow" data-act="closeModal">Cancel</button><button class="btn primary grow" data-act="saveEvent">Save and re-plan</button></div>');
+ $('ev-k').addEventListener('change',function(){var a=this.value==='away';$('ev-away').style.display=a?'':'none';$('ev-timed').style.display=a?'none':'';$('ev-t').value=a?'Back in Munich':(this.value==='social'?'Hanging out with friends':'')});
+}
+function saveEvent(){
+ var k=$('ev-k').value,d=$('ev-d').value,e=$('ev-e').value||d;
+ if(!d){toast('Pick a date');return}
+ var ev={id:'e'+rid(),kind:k,title:($('ev-t').value||'Event').slice(0,60),date:d,endDate:k==='away'?(e<d?d:e):d};
+ if(k==='away')ev.studyMin=Number($('ev-sm').value)||0;
+ else{ev.allDay=$('ev-ad').checked;ev.start=$('ev-s').value||'19:00';ev.end=$('ev-f').value||'22:00';ev.travel=Number($('ev-tr').value)||0;if(!ev.allDay&&toM(ev.end)<=toM(ev.start)){toast('End must be after start');return}}
+ S.events.push(ev);closeModal();replan();render();toast('Plan updated around '+ev.title);
+}
+function openClassForm(){
+ modal('<h2>Add a class</h2><label for="cl-t">Name</label><input id="cl-t"><div class="grid2"><div><label for="cl-d">Day</label><select id="cl-d">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function(n,i){return '<option value="'+((i+1)%7)+'">'+n+'</option>'}).join('')+'</select></div><div><label for="cl-r">Room</label><input id="cl-r"></div>'+
+  '<div><label for="cl-s">Starts</label><input id="cl-s" type="time" value="09:00"></div><div><label for="cl-e">Ends</label><input id="cl-e" type="time" value="10:30"></div></div><label for="cl-j">Subject</label><select id="cl-j">'+Object.keys(SUBJ).map(function(k){return '<option value="'+k+'">'+SUBJ[k].name+'</option>'}).join('')+'</select>'+
+  '<div class="row" style="margin-top:16px"><button class="btn ghost grow" data-act="closeModal">Cancel</button><button class="btn primary grow" data-act="saveClass">Save</button></div>');
+}
+function openTaskForm(){
+ modal('<h2>Add a study task</h2><label for="tk-j">Subject</label><select id="tk-j">'+Object.keys(SUBJ).map(function(k){return '<option value="'+k+'"'+(k==='aut'?' selected':'')+'>'+SUBJ[k].name+'</option>'}).join('')+'</select><label for="tk-t">What to study</label><input id="tk-t" placeholder="e.g. PLC timers and counters">'+
+  '<div class="grid2"><div><label for="tk-k">Type</label><select id="tk-k"><option value="theory">Theory</option><option value="ex">Exercises</option><option value="review">Review and fix</option></select></div><div><label for="tk-m">Minutes</label><input id="tk-m" type="number" step="15" min="15" value="60"></div></div>'+
+  '<div class="row" style="margin-top:16px"><button class="btn ghost grow" data-act="closeModal">Cancel</button><button class="btn primary grow" data-act="saveTask">Add and re-plan</button></div>');
+}
+function buddyText(){
+ var today=dstr(nowD()),ss=S.sessions.filter(function(x){return x.date===today&&x.status!=='missed'&&x.status!=='passed'});
+ var L=ss.map(function(x){var t=taskOf(x.taskId)||{topic:''};return toT(x.s)+' '+SUBJ[x.subj].name+': '+t.topic+' ('+fmtDur(x.e-x.s)+')'});
+ return 'Hi'+(S.buddy?' '+S.buddy:'')+'! I am holding myself accountable. Today I will do:\n'+(L.join('\n')||'No sessions today')+'\nI will message you when each one is done. If I skip: '+(S.stake||'you pick the consequence')+'.';
+}
+
+/* ---------- events ---------- */
+function act(a,b){
+ var d=b.dataset;
+ switch(a){
+  case 'tab':view=d.v;render();window.scrollTo(0,0);break;
+  case 'sel':selDate=d.d;render();break;
+  case 'goDay':selDate=d.d;view='today';render();window.scrollTo(0,0);break;
+  case 'closeModal':closeModal();break;
+  case 'start':{var x=sessionOf(d.id);x.status='running';x.startedAt=Date.now();persist();openFocus(d.id);break}
+  case 'resume':openFocus(d.id);break;
+  case 'finish':openCheckin(d.id);break;
+  case 'conf':confSel=Number(d.v);Array.prototype.forEach.call($('conf').children,function(c){c.classList.toggle('on',c===b)});break;
+  case 'submitCheckin':submitCheckin(d.id);break;
+  case 'lateNight':{var tdl=dstr(nowD());S.once=S.once||{};S.once[tdl]=Object.assign(S.once[tdl]||{},{late:true});replan();render();toast('Late night set. No chores today, dinner at uni, study until the evening.');break}
+  case 'doneToday':{var tdy=dstr(nowD()),nmd=nowD().getHours()*60+nowD().getMinutes();S.rest=S.rest||{};S.rest[tdy]=Math.ceil((nmd+5)/5)*5;replan();render();toast('Okay, rest well. The rest moves to later days.');break}
+  case 'resched':{var xr=sessionOf(d.id),tr=taskOf(xr.taskId)||{topic:'this session'};modal('<h2>Reschedule</h2><p class="muted" style="margin:4px 0 10px">'+esc(tr.topic)+', '+fmtDur(xr.e-xr.s)+'. Moving it ahead of time costs nothing. Missing it afterwards does.</p><div style="display:grid;gap:8px"><button class="btn" data-act="reschedDo" data-id="'+xr.id+'" data-w="slot">Find another time that day</button><button class="btn" data-act="reschedDo" data-id="'+xr.id+'" data-w="day">Move it to another day</button><button class="btn" data-act="reschedDo" data-id="'+xr.id+'" data-w="off">I am done from this point that day</button><button class="btn ghost" data-act="closeModal">Never mind</button></div>');break}
+  case 'reschedDo':{var xd=sessionOf(d.id);S.hold=S.hold||{};S.rest=S.rest||{};S.block=S.block||{};
+   if(d.w==='slot'){(S.block[xd.date]=S.block[xd.date]||[]).push({s:xd.s,e:xd.e})}
+   else{(S.hold[xd.date]=S.hold[xd.date]||[]).push(xd.taskId);if(d.w==='off')S.rest[xd.date]=Math.min(S.rest[xd.date]==null?1e9:S.rest[xd.date],xd.s)}
+   closeModal();replan();render();toast('Rescheduled, plan updated');break}
+  case 'cant':{var xs=sessionOf(d.id);var nmc=nowD().getHours()*60+nowD().getMinutes();if(xs.date>dstr(nowD())||(xs.date===dstr(nowD())&&xs.s>nmc)){S.hold=S.hold||{};(S.hold[xs.date]=S.hold[xs.date]||[]).push(xs.taskId);replan();render();toast('Moved, no penalty');break}xs.status='missed';xs.needsAck=true;S.hold=S.hold||{};(S.hold[xs.date]=S.hold[xs.date]||[]).push(xs.taskId);if(xs.date===dstr(nowD())&&xs.s>=nmc){S.rest=S.rest||{};S.rest[xs.date]=Math.min(S.rest[xs.date]==null?1e9:S.rest[xs.date],xs.s)}persist();maybeMissedModal();break}
+  case 'usePass':{var wk=weekKey(dstr(nowD()));S.passes[wk]=(S.passes[wk]||0)+1;var xp=sessionOf(d.id);xp.status='passed';xp.needsAck=false;persist();afterMissedChoice();break}
+  case 'ownIt':{var xo=sessionOf(d.id);xo.needsAck=false;S.pet.hearts=Math.max(0,S.pet.hearts-1);S.pet.streak=0;S.pet.heal=0;S.log.push({d:xo.date,t:'missed',id:xo.taskId});S.log=S.log.slice(-150);persist();afterMissedChoice();break}
+  case 'life':{var key=d.d+'|'+d.k;if(S.lifeDone[key]){delete S.lifeDone[key]}else{S.lifeDone[key]=1;if(!S.bonus['l'+key]){S.bonus['l'+key]=1;S.pet.xp+=8;S.pet.coins+=4;toast('+8 XP, +4 coins');burst()}}persist();render();break}
+  case 'skipClass':S.skip.push(d.cid+'@'+d.d);replan();render();toast('Class skipped, plan updated');break;
+  case 'addEvent':openEventForm();break;
+  case 'saveEvent':saveEvent();break;
+  case 'delEvent':S.events=S.events.filter(function(e){return e.id!==d.id});replan();render();break;
+  case 'addClass':openClassForm();break;
+  case 'saveClass':{var t=$('cl-t').value.trim();if(!t){toast('Give the class a name');return}
+   S.classes.push({id:'k'+rid(),title:t.slice(0,40),dow:Number($('cl-d').value),start:$('cl-s').value,end:$('cl-e').value,room:$('cl-r').value.slice(0,20),subj:$('cl-j').value});closeModal();replan();render();break}
+  case 'delClass':S.classes=S.classes.filter(function(c){return c.id!==d.id});replan();render();break;
+  case 'addTask':openTaskForm();break;
+  case 'saveTask':{var tt=$('tk-t').value.trim();if(!tt){toast('Say what to study');return}
+   var sj=$('tk-j').value,idx=-1;S.tasks.forEach(function(q,i){if(q.subj===sj)idx=i});
+   S.tasks.splice(idx+1,0,{id:sj+'n'+rid(),subj:sj,topic:tt.slice(0,80),kind:$('tk-k').value,mins:Math.max(15,Number($('tk-m').value)||60),done:0,after:[],notBefore:null,note:''});closeModal();replan();render();break}
+  case 'taskMin':{var tk=taskOf(d.id);tk.mins=Math.max(15,Math.max(tk.done,tk.mins+Number(d.d)));replan();render();break}
+  case 'dayTog':{var arr=S.settings[d.k],dd=Number(d.d),i=arr.indexOf(dd);if(i>=0)arr.splice(i,1);else arr.push(dd);replan();render();break}
+  case 'replan':replan();render();toast('Plan refreshed');break;
+  case 'buy':{var it=SHOP.filter(function(q){return q.id===d.id})[0];if(S.pet.coins<it.cost){toast('Not enough coins yet');return}S.pet.coins-=it.cost;S.pet.owned.push(it.id);S.pet.worn.push(it.id);persist();render();burst();break}
+  case 'kyimgOff':{S.pet.img='';persist();render();break}
+  case 'wear':{var w=S.pet.worn.indexOf(d.id);if(w>=0)S.pet.worn.splice(w,1);else S.pet.worn.push(d.id);persist();render();break}
+  case 'claim':{var r=S.rewards.filter(function(q){return q.id===d.id})[0];if(S.pet.coins<r.cost)return;S.pet.coins-=r.cost;S.claimed.push({id:r.id,d:dstr(nowD())});persist();render();burst();toast('Enjoy it: '+r.label);break}
+  case 'delReward':S.rewards=S.rewards.filter(function(q){return q.id!==d.id});persist();render();break;
+  case 'addReward':{var l=$('rw-l').value.trim();if(!l){toast('Name your reward');return}S.rewards.push({id:'r'+rid(),label:l.slice(0,60),cost:Math.max(10,Number($('rw-c').value)||100)});persist();render();break}
+  case 'buddyMsg':{var msg=buddyText();modal('<h2>Message for '+esc(S.buddy||'your buddy')+'</h2><textarea id="bm" rows="8">'+esc(msg)+'</textarea><div class="row" style="margin-top:12px"><button class="btn grow" data-act="copyMsg">Copy</button><a class="btn primary grow" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(msg)+'" style="text-decoration:none;color:#fff">Open WhatsApp</a></div><button class="btn ghost" style="width:100%;margin-top:10px" data-act="closeModal">Close</button>');break}
+  case 'copyMsg':{var ta=$('bm');ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok&&navigator.clipboard){navigator.clipboard.writeText(ta.value).then(function(){toast('Copied')},function(){toast('Long-press to copy')})}else toast(ok?'Copied':'Long-press to copy');break}
+  case 'ics':downloadICS();break;
+  case 'reset':modal('<h2>Start over?</h2><p class="muted">This erases your streak, coins, sessions and settings on this device.</p><div class="row"><button class="btn ghost grow" data-act="closeModal">Keep my data</button><button class="btn primary grow" data-act="reallyReset">Erase</button></div>');break;
+  case 'reallyReset':S=newState(nowD());pledgeModal();planAll(S,nowD());persist();selDate=dstr(nowD());closeModal();pledgeModal();render();break;
+ }
+}
+async function downloadICS(){
+ var ics=buildICS(S,nowD());
+ try{var dl=await window.claude.use('downloads');if(!dl)throw 0;await dl.save({filename:'pip-study-plan.ics',data:ics});toast('Calendar file ready. Open it to add the alerts.')}
+ catch(e){modal('<h2>Calendar file</h2><p class="muted small">Downloads are not available here. Copy this text into a file named pip-study-plan.ics, then open it on your phone.</p><textarea id="bm" rows="8" readonly>'+esc(ics)+'</textarea><div class="row" style="margin-top:12px"><button class="btn grow" data-act="copyMsg">Copy</button><button class="btn ghost grow" data-act="closeModal">Close</button></div>')}
+}
+function pledgeModal(){
+ if(S.pledge)return;
+ modal('<h2>Make it a deal</h2><p class="muted" style="margin:4px 0">Kylie will plan every study session around your classes, walks, gym and chores. Sessions are not optional. Skip one and Kylie loses a heart and your streak resets.</p>'+
+  '<label for="pl-s">If I skip a session, I will</label><input id="pl-s" placeholder="e.g. send my buddy 10 EUR"><label for="pl-b">Accountability buddy (optional)</label><input id="pl-b" placeholder="A friend who will ask how it went">'+
+  '<label style="display:flex;gap:8px;align-items:flex-start;font-weight:700"><input id="pl-c" type="checkbox" style="margin-top:4px"> I will show up for every session Kylie schedules, or use a grace pass honestly.</label>'+
+  '<button class="btn primary" style="width:100%;margin-top:14px" data-act="signPledge">Start my streak</button>',true);
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-act]');if(!b)return;
+ if(b.dataset.act==='signPledge'){
+  if(!$('pl-c').checked){toast('Tick the box to make it a deal');return}
+  S.pledge=Date.now();S.stake=$('pl-s').value.slice(0,120);S.buddy=$('pl-b').value.slice(0,40);persist();closeModal();render();return}
+ act(b.dataset.act,b);
+});
+document.addEventListener('change',function(e){
+ var el=e.target;
+ if(el.id==='kyimg'&&el.files&&el.files[0]){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var sc=Math.min(1,320/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.pet.img=c.toDataURL('image/png');persist();render();toast('Kylie updated')};im.src=r.result};r.readAsDataURL(el.files[0]);return}if(!el.dataset||!el.dataset.s)return;
+ var k=el.dataset.s;
+ if(k==='stake'||k==='buddy'){S[k]=el.value.slice(0,120);persist();return}
+ S.settings[k]=el.dataset.n?Number(el.value):el.value;replan();render();
+});
+
+/* ---------- boot ---------- */
+function tick(){
+ if(!S)return;
+ var n=nowD();
+ if(markMissed(S,n))persist();
+ maybeMissedModal();
+ var ae=document.activeElement,typing=ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName);
+ if(!modalBlocking&&!$('modal').className&&!$('focus').className&&!typing)render();
+}
+(function boot(){
+ var n=nowD();
+ S=loadLocal();
+ if(!S){S=newState(n);planAll(S,n)}
+ selDate=dstr(n);
+ boot2();
+ render();
+ var run=S.sessions.filter(function(x){return x.status==='running'})[0];
+ if(run){if(elapsedMin(run)>=run.e-run.s)openCheckin(run.id);else openFocus(run.id)}
+ else if(!S.pledge)pledgeModal();
+ else maybeMissedModal();
+ setInterval(tick,20000);
+ connect();
+})();
+</script>
+</body>
+</html>
